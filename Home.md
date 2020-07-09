@@ -1,12 +1,12 @@
-Welcome to the calico-vpp wiki!
+Welcome to the Calico VPP dataplane wiki!
 
 ## Integration goals
 
-The goal of this integration is to accelerate the networking of k8s clusters that use Calico thanks to [FD.io VPP](https://fd.io/docs/vpp/master/). Pods using this integration will be able to require `memif` packet interfaces for faster user-space networking.
+The goal of the Calico/VPP integration is to accelerate the networking of k8s clusters that use Calico thanks to [FD.io VPP](https://fd.io/docs/vpp/master/). Nodes running this integration will provide faster networking to their pods, and pods will optionally be able to require `memif` packet interfaces for optimized user-space networking.
 
 Additionally, users of this integration will benefit from VPP differentiators, including top performance, great observability and flexible encapsulations.
 
-VPP-enabled nodes will be compatible with regular Calico nodes - meaning that it will be possible to have a cluster with some VPP-enabled nodes and some regular nodes, and that it will be easy to migrate a cluster from regular networking to VPP-accelerated networking.
+VPP-enabled nodes will be compatible with regular Calico nodes - meaning that it will be possible to have a cluster with some VPP-enabled nodes and some regular nodes, and that it will be easy to migrate a cluster from regular Calico networking to VPP-accelerated networking.
 
 This integration will not have any additional requirements compared to a regular Calico setup. In particular, it will not be required for the nodes to have a management network interface distinct from the dataplane one, although having one could make node management simpler.
 
@@ -20,7 +20,7 @@ An additional goal of this project is to propose to Calico the few changes requi
 Calico and k8s have several components that need to configure VPP in order for a VPP accelerated node to be functional. The following components are adapted to configure VPP instead of the kernel:
 * CNI : the CNI plugin is adapted to create a VPP tap interface instead of a veth. A patched version of the regular Calico CNI sends a gRPC request on an unix socket (CNI socket) to request the creation and configuration of a VPP tap. 
 * BGP routing : GoBGP is embedded in the Calico VPP agent and is configured according to the contents of the Calico datastore. It programs learned routes in VPP and announces prefixes assigned to the local node.
-* Felix : felix is Calico's policy agent. A VPP specific dataplane will be implemented for Felix to configure VPP ACLs instead of iptables rules.
+* Felix : felix is Calico's policy agent. A VPP specific dataplane will be implemented for Felix to configure stateful VPP ACLs instead of iptables rules.
 * Kube-proxy : an equivalent of kube-proxy configures load balancing and DNAT rules in VPP for Kubernetes services.
 
 All these components, and VPP itself, run in a single DaemonSet pod on all VPP-enabled nodes - extending the calico-node pod.
