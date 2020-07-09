@@ -1,0 +1,22 @@
+When enabled, the IPsec encryption provided by the VPP dataplane works by encrypting all the data that is encapsulated in IPIP tunnels. As a result, the first thing you should do to enable IPsec is to enable IPIP on the Calico IP Pools where you want to encrypt traffic. IPIP is enabled by default, so unless you manually changed it you won't need to do anything.
+
+Secondly, you need to create a Kubernetes secret that contains the PSK used for the IKEv2 exchange between the nodes. You can use this command to create a string PSK:
+```
+kubectl  -n kube-system create secret generic calicovpp-ipsec-secret --from-literal=psk="$(dd if=/dev/urandom bs=1 count=36 2>/dev/null | base64)"
+```
+You may also replace the part after `psk=` with a key of your choice.
+
+Finally, you need to set the `CALICOVPP_IPSEC_ENABLED` environment variable to `true` on the calico-node container in the calico-vpp-node pod. If you have already deployed calico-vpp, you can do so using kubectl:
+```
+kubectl -n kube-system edit daemonset calico-vpp-node
+```
+Otherwise, simply change the value in the deployment YAML file.
+
+At this point, all the communications between containers in IP Pools where IPIP is enabled will be encrypted with IPsec. In order to verify that this is the case, you can open a VPP debug CLI session to check the configuration:
+```
+docker exec -it $(docker ps |grep 'k8s_vpp_calico-vpp-node'| awk '{print $1}') vppctl
+```
+Then at the `vpp#` prompt, you can run the following commands:
+- `show ikev2 profile` will list the configured IKEv2 profiles, one per node in your cluster.
+- `show ipsec sa` will list the establish IPsec SA, two per node in your cluster.
+- `show interface` will list all the interfaces configured in VPP. The ipip interfaces should be up.
