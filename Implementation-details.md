@@ -2,7 +2,7 @@ The calico-vpp integration is split in two components, vpp-manager and calico-vp
 
 # vpp-manager
 
-VPP Manager is a very light process responsible for the bootstrap of VPP, including uplink interface addressing and routing configuration. It also restores the configuration of linux on shutdown. The code can be found in this repository: https://github.com/calico-vpp/vpp-manager
+VPP Manager is a very light process responsible for the bootstrap of VPP, including uplink interface addressing and routing configuration. It also restores the configuration of linux on shutdown. The code can be found in this directory: https://github.com/projectcalico/vpp-dataplane/tree/master/vpp-manager
 
 On startup, vpp-manager starts by determining the desired configuration for the VPP uplink by checking it's configuration in Linux, including addresses and routes. It then renders an appropriate configuration file for VPP, and starts the VPP process.
 
@@ -17,7 +17,7 @@ vpp-manager is voluntarily maintained as simple as possible, in order to limit t
 
 # calico-vpp-agent
 
-The Calico VPP agent is the process responsible for all the Calico-specific configuration in VPP. Its code lives in this repository: https://github.com/calico-vpp/calico-vpp
+The Calico VPP agent is the process responsible for all the Calico-specific configuration in VPP. Its code lives in this directory: https://github.com/projectcalico/vpp-dataplane/tree/master/calico-vpp-agent
 
 This agent is split in 4 main components, which interact with the k8s and Calico APIs to configure VPP. These components are the routing manager, the CNI server, the services manager and the policies manager.
 
