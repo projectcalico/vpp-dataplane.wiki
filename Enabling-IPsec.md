@@ -7,6 +7,7 @@ kubectl  -n kube-system create secret generic calicovpp-ipsec-secret --from-lite
 This command will generate a unique random key. You may also replace the part after `psk=` with a key of your choice.
 
 Finally, you need to configure the calico-node pod to enable IPsec. If you used a kustomization to deploy Calico-vpp, you can simply add this file to your patches: https://raw.githubusercontent.com/projectcalico/vpp-dataplane/release/v0.6.1-calicov3.15.1/yaml/overlays/ipsec/ipsec-env.yaml
+
 Otherwise, you can manually apply the contents of this file to the calico-node container using kubectl:
 ```
 kubectl -n kube-system edit daemonset calico-vpp-node
