@@ -4,13 +4,13 @@ Secondly, you need to create a Kubernetes secret that contains the PSK used for 
 ```
 kubectl  -n kube-system create secret generic calicovpp-ipsec-secret --from-literal=psk="$(dd if=/dev/urandom bs=1 count=36 2>/dev/null | base64)"
 ```
-You may also replace the part after `psk=` with a key of your choice.
+This command will generate a unique random key. You may also replace the part after `psk=` with a key of your choice.
 
-Finally, you need to set the `CALICOVPP_IPSEC_ENABLED` environment variable to `true` on the calico-node container in the calico-vpp-node pod. If you have already deployed calico-vpp, you can do so using kubectl:
+Finally, you need to configure the calico-node pod to enable IPsec. If you used a kustomization to deploy Calico-vpp, you can simply add this file to your patches: https://raw.githubusercontent.com/projectcalico/vpp-dataplane/release/v0.6.1-calicov3.15.1/yaml/overlays/ipsec/ipsec-env.yaml
+Otherwise, you can manually apply the contents of this file to the calico-node container using kubectl:
 ```
 kubectl -n kube-system edit daemonset calico-vpp-node
 ```
-Otherwise, simply change the value in the deployment YAML file.
 
 At this point, all the communications between containers in IP Pools where IPIP is enabled will be encrypted with IPsec. In order to verify that this is the case, you can open a VPP debug CLI session to check the configuration:
 ```
