@@ -8,11 +8,11 @@ On startup, vpp-manager starts by determining the desired configuration for the 
 
 Once VPP is running, vpp-manager connects to it using the API and starts configuring the uplink interface as it was configured in linux. Once this is done, it also restores connectivity to the host by creating a tap named `vpptap0`. The initial configuration of the interface is re-applied to `vpptap0`, but with the addresses changed to a /32 (or /128 in IPv6), and the previously directly connected subnets are turned into routes that go through VPP. All the routes' next hops are changed to a link local address configured on the VPP side of the tap. This effectively restores the connectivity of the host, so that the services running in the root network namespace (including kubelet for instance) can communicate normally with the outside.
 
-Once it is running, vpp-manager forwards all received UNIX signals to VPP.
+Once it is running, vpp-manager forwards all received UNIX signals to VPP to handle graceful stops.
 
 When VPP stops, either in reaction to a received signal or in case of a crash, vpp-manager restores the configuration of the Linux interface so that the host recovers its connectivity to the outside through the uplink interface.
 
-vpp-manager is voluntarily maintained as simple as possible, in order to limit the risk of crashes, as these could leave the host without connectivity.
+vpp-manager is voluntarily maintained as simple as possible, in order to minimize the risk of bugs, as these could leave the host without connectivity.
 
 
 # calico-vpp-agent
@@ -37,8 +37,8 @@ When it receives a DEL request, the CNI servers cleans up the tap from VPP and f
 
 ## Services manager
 
-This component is the equivalent of kube-proxy for VPP, i.e. it configures NAT load-balancing rules to implement kubernetes services in VPP. It watches the k8s Services and Endpoints APIs, and updates the VPP configuration on each change. IPv4 services are implemented using the nat44 VPP plugin, and IPv6 services are implemented with a custom Calico plugin.
+This component is the equivalent of kube-proxy for VPP, i.e. it configures NAT load-balancing rules to implement kubernetes services in VPP. It watches the k8s Services and Endpoints APIs, and updates the VPP configuration on each change. Service load balancing is implemented with a Calico-specific DNAT plugin in VPP.
 
 ## Policies manager
 
-This component is not yet implemented, but it will eventually be responsible for adding the required ACLs in VPP to implement Calico policies.
+This component is currently being implemented. It uses the dataplane API of felix (Calico's policy agent) to configure ACL rules in VPP that implement Calico policies.
