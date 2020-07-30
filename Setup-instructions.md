@@ -1,38 +1,8 @@
 # Step 1 : Installation
 
-## Option 1 : Calico-VPP CNI installation on an existing cluster
+This section describes two ways of testing Calico-VPP, the first one uses our test infrastructure to deploy a VM based test cluster, and the second one shows how to deploy Calico-VPP on an existing cluster. We recommend using the first option for simplicity, unless you want to test a specific hardware configuration.
 
-If you already have a clean Kubernetes cluster available for testing, ensure the following on all nodes:
-- At least 128 2MB hugepages are available (`sysctl -w vm.nr_hugepages=128`)
-- The uio_pci_generic kernel module is loaded (`modprobe uio_pci_generic`)
-- Swap is disabled (`swapoff -a`)
-
-Then start by getting the Calico-VPP YAML file:
-```
-wget https://raw.githubusercontent.com/projectcalico/vpp-dataplane/release/v0.6.1-calicov3.15.1/yaml/generated/calico-base-latest.yaml
-```
-
-Two things need to be configured in the ConfigMap that is defined at the top of this file:
-- The physical interface that VPP will use: `vpp_dataplane_interface`. This needs to be the name of a configured Linux interface. VPP will replicate the configuration of this interface, including addresses and routes.
-- The Kubernetes service CIDR: `service_prefix`. You can retrieve it by running:
-```kubectl cluster-info dump | grep -m 1 service-cluster-ip-range```
-
-You can additionally customize the IP range for the default Calico IPv4 pool, `default_ipv4_pool_cidr`.
-
-We recommend creating a kustomization with the specific parameters for your cluster, so that you can simply apply these changes to future versions of Calico-VPP.
-
-Then apply the configuration. If you edited the YAML file directly:
-```
-kubectl apply -f calico-base-latest.yaml
-```
-Or if you created a kustomization in the current directory:
-```
-kubectl kustomize . | kubectl apply -f -
-```
-
-This will create the Calico resources and deploy a DaemonSet that runs VPP on all the nodes in the cluster, and configure the CNI to connect the new containers through VPP.
-
-## Option 2: With a VM-based test cluster
+## Option 1: With a VM-based test cluster
 
 In order to test Calico-VPP, you can simply use our test infrastructure to deploy it on a 3-VM cluster.
 Requirements:
@@ -63,6 +33,38 @@ Finally, you can install Calico with the VPP dataplane using:
 ```
 make test-install-calicovpp
 ```
+
+## Option 2 : Calico-VPP CNI installation on an existing cluster
+
+If you already have a clean Kubernetes cluster available for testing, ensure the following on all nodes:
+- At least 128 2MB hugepages are available (`sysctl -w vm.nr_hugepages=128`)
+- The uio_pci_generic kernel module is loaded (`modprobe uio_pci_generic`)
+- Swap is disabled (`swapoff -a`)
+
+Then start by getting the Calico-VPP YAML file:
+```
+wget https://raw.githubusercontent.com/projectcalico/vpp-dataplane/release/v0.6.1-calicov3.15.1/yaml/generated/calico-base-latest.yaml
+```
+
+Two things need to be configured in the ConfigMap that is defined at the top of this file:
+- The physical interface that VPP will use: `vpp_dataplane_interface`. This needs to be the name of a configured Linux interface. VPP will replicate the configuration of this interface, including addresses and routes.
+- The Kubernetes service CIDR: `service_prefix`. You can retrieve it by running:
+```kubectl cluster-info dump | grep -m 1 service-cluster-ip-range```
+
+You can additionally customize the IP range for the default Calico IPv4 pool, `default_ipv4_pool_cidr`.
+
+We recommend creating a kustomization with the specific parameters for your cluster, so that you can simply apply these changes to future versions of Calico-VPP.
+
+Then apply the configuration. If you edited the YAML file directly:
+```
+kubectl apply -f calico-base-latest.yaml
+```
+Or if you created a kustomization in the current directory:
+```
+kubectl kustomize . | kubectl apply -f -
+```
+
+This will create the Calico resources and deploy a DaemonSet that runs VPP on all the nodes in the cluster, and configure the CNI to connect the new containers through VPP.
 
 
 # Step 2 : Testing
