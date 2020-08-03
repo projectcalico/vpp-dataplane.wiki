@@ -13,6 +13,12 @@ Requirements:
   - kubectl installed: https://kubernetes.io/docs/tasks/tools/install-kubectl/
   - docker installed: https://docs.docker.com/engine/install/ubuntu/
 
+If you are connected to a network that requires the use of a proxy server to reach the public ubuntu repositories, or that restricts the use of the Google public DNS servers, configure the following variables in your environment before running any of the commands below:
+```
+export DNS_SERVER=8.8.8.8
+export VAGRANT_VM_PROXY=http://proxy.corp:80
+```
+
 Start by cloning this repository to get all the necessary scripts:
 ```
 git clone --branch release/v0.6.1-calicov3.15.1 git@github.com:projectcalico/vpp-dataplane.git
