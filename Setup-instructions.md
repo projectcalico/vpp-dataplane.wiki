@@ -82,4 +82,5 @@ You can now create pods on this kubernetes cluster, just as you would on any clu
 
 This early release has a number of limitations:
 - Calico policies are not yet implemented
-- VXLAN encapsulation and the NAT-Outgoing feature are not yet supported. All Calico IP Pools must have `vxlanMode` set to `Never`, and `natOutgoing` set to `false`
+- VXLAN encapsulation is not yet supported. All Calico IP Pools must have `vxlanMode` set to `Never`
+- DualStack is supported, but without cross family translations (a.k.a NAT46 or NAT64)
