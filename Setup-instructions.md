@@ -21,7 +21,7 @@ export VAGRANT_VM_PROXY=http://proxy.corp:80
 
 Start by cloning this repository to get all the necessary scripts:
 ```
-git clone --branch release/v0.7.0-calicov3.15.1 git@github.com:projectcalico/vpp-dataplane.git
+git clone --branch release/v0.7.1-calicov3.15.1 git@github.com:projectcalico/vpp-dataplane.git
 ```
 
 Then run the following commands to setup the test cluster:
@@ -49,7 +49,7 @@ If you already have a clean Kubernetes cluster available for testing, ensure the
 
 Then start by getting the Calico-VPP YAML file:
 ```
-wget https://raw.githubusercontent.com/projectcalico/vpp-dataplane/release/v0.7.0-calicov3.15.1/yaml/generated/calico-base-latest.yaml
+wget https://raw.githubusercontent.com/projectcalico/vpp-dataplane/release/v0.7.1-calicov3.15.1/yaml/generated/calico-base-latest.yaml
 ```
 
 Two things need to be configured in the ConfigMap that is defined at the top of this file:
