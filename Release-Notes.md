@@ -1,7 +1,9 @@
 ### Calico-VPP v0.8.0
-* natOutgoing fixes for EKS
-* Default route fixes for EKS
 * VXLAN support
+* tun (L3) interfaces for containers instead of tap (L2)
+* Support for natOutgoing for services with backends outside of the cluster (required for EKS)
+* Fix default route installation and restoration on the nodes
+* Fix UDP packet punting to the nodes
 
 ### Calico-VPP v0.7.1
 * Fix ipsec support in v6 and dualstack
