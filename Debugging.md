@@ -51,5 +51,5 @@ This will generate a `vppcore.vpp_main.123456` file in `${SOME_DIRECTORY}`
 To explore it run
 
 ````bash
-docker run -it --entrypoint=gdb -v $HOME/vppcore.vpp_main.19853:/tmp/vppcore calicovpp/vpp:latest -- vpp /tmp/vppcore
+docker run -it --entrypoint=gdb -v /path/to/vppcore.vpp_main.123456:/tmp/vppcore calicovpp/vpp:latest -- vpp /tmp/vppcore
 ````
