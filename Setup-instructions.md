@@ -43,9 +43,15 @@ make test-install-calicovpp
 ## Option 2 : Calico-VPP CNI installation on an existing cluster
 
 If you already have a clean Kubernetes cluster available for testing, ensure the following on all nodes:
-- At least 128 2MB hugepages are available (`sysctl -w vm.nr_hugepages=128`)
-- The uio_pci_generic kernel module is loaded (`modprobe uio_pci_generic`)
-- Swap is disabled (`swapoff -a`)
+- At least 128 2MB hugepages are available
+- The uio_pci_generic kernel module is loaded
+- Swap is disabled
+This can be done with:
+````bash
+sysctl -w vm.nr_hugepages=128
+modprobe uio_pci_generic
+swapoff -a
+````
 
 Then start by getting the Calico-VPP YAML file:
 ```
