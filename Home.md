@@ -15,6 +15,16 @@ The deployment should be as simple as applying a yaml file for a new cluster.
 An additional goal of this project is to propose to Calico the few changes required to have a fully pluggable dataplane interface (for instance [projectcalico/cni-plugin#818](https://github.com/projectcalico/cni-plugin/issues/818)).
 
 
+## Setup instructions
+
+Here are the setup instructions for different cases :
+
+* [Baremetal Cluster setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-baremetal-cluster)
+* [VM-based Cluster setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-VM-based-cluster)
+* [Amazon EKS Cluster setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-Amazon-EKS-cluster)
+* [Existing Calico Cluster Migration](https://github.com/projectcalico/vpp-dataplane/wiki/Migrating-an-existing-Calico-cluster-to-VPP)
+
+
 ## Architecture
 
 Calico and k8s have several components that need to configure VPP in order for a VPP accelerated node to be functional. The following components are adapted to configure VPP instead of the kernel:
