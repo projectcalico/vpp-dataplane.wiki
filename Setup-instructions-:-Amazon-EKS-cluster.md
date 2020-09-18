@@ -1,8 +1,15 @@
-## Amazon EKS Cluster
+## Requirements
 
-First you'll need to setup you kubectl credentials, assuming you have 
-the AWS CLI installed as well as kubectl on your system
+Beforehand, you should have 
 
+* The AWS CLI installed on your system
+* A version of kubectl installed, that support that of your EKS cluster
+* A EKS cluster running (without Fargate)
+
+## Installing Calico-VPP on a EKS cluster
+
+First you'll need to setup you kubectl credentials, and disable the
+aws-node daemonset that conflicts with our CNI.
 ````
 aws eks --region some-region update-kubeconfig --name your-cluster-name
 kubectl -n kube-system delete daemonset aws-node
@@ -12,5 +19,12 @@ You can then apply the yaml for Calico-VPP
 ````
 git clone git@github.com:projectcalico/vpp-dataplane.git
 cd vpp-dataplane
+kubectl kustomize yaml/overlays/eks/ | kubectl -n kube-system apply -f -
+````
+
+### With DPDK
+
+We also support a DPDK-based setup on AWS, that should provide better performance
+````
 kubectl kustomize yaml/overlays/eks-dpdk/ | kubectl -n kube-system apply -f -
 ````
