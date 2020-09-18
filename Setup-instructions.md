@@ -1,8 +1,8 @@
-# Step 1 : Installation
+# Installing Calico-VPP on a kubernetes cluster
 
 This section describes two ways of testing Calico-VPP, the first one uses our test infrastructure to deploy a VM based test cluster, and the second one shows how to deploy Calico-VPP on an existing cluster. We recommend using the first option for simplicity, unless you want to test a specific hardware configuration.
 
-## Option 1: With a VM-based test cluster
+## VM-based test cluster
 
 In order to test Calico-VPP, you can simply use our test infrastructure to deploy it on a 3-VM cluster.
 Requirements:
@@ -40,7 +40,7 @@ Finally, you can install Calico with the VPP dataplane using:
 make test-install-calicovpp
 ```
 
-## Option 2 : Calico-VPP CNI installation on an existing cluster
+## Existing cluster / baremetal setup
 
 If you already have a clean Kubernetes cluster available for testing, ensure the following on all nodes:
 - At least 128 2MB hugepages are available
@@ -78,8 +78,24 @@ kubectl kustomize . | kubectl apply -f -
 
 This will create the Calico resources and deploy a DaemonSet that runs VPP on all the nodes in the cluster, and configure the CNI to connect the new containers through VPP.
 
+## Amazon EKS Cluster
 
-# Step 2 : Testing
+First you'll need to setup you kubectl credentials, assuming you have 
+the AWS CLI installed as well as kubectl on your system
+
+````
+aws eks --region some-region update-kubeconfig --name your-cluster-name
+kubectl -n kube-system delete daemonset aws-node
+````
+You can then apply the yaml for Calico-VPP
+
+````
+git clone git@github.com:projectcalico/vpp-dataplane.git
+cd vpp-dataplane
+kubectl kustomize yaml/overlays/eks-dpdk/ | kubectl -n kube-system apply -f -
+````
+
+# Testing
 
 You can now create pods on this kubernetes cluster, just as you would on any cluster. Pod interfaces will be tap interfaces provided by VPP.
 
