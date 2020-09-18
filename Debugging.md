@@ -46,10 +46,13 @@ volumes:
     path: ${SOME_DIRECTORY}
 ````
 
-This will generate a `vppcore.vpp_main.123456` file in `${SOME_DIRECTORY}`
+This will generate a `vppcore.vpp_main.12345` file in `${DIR}`
 
 To explore it run
 
 ````bash
-docker run -it --entrypoint=gdb -v /path/to/vppcore.vpp_main.123456:/tmp/vppcore calicovpp/vpp:latest -- vpp /tmp/vppcore
+docker run -it --entrypoint=bash -v $DIR/vppcore.vpp_main.12345:/root/vppcore calicovpp/vpp:VERSION
+# You should have a shell inside the vpp container
+$ apt update && apt install -y gdb
+$ gdb vpp ./vppcore
 ````
