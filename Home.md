@@ -37,5 +37,9 @@ All these components, and VPP itself, run in a single DaemonSet pod on all VPP-e
 
 ![Implementation architecture](https://user-images.githubusercontent.com/4441775/71731165-52cc5c80-2e44-11ea-8fb7-8a3b881d625d.png)
 
+## Known limitations
 
+This early release has a number of limitations:
+- Calico policies are not yet implemented
+- DualStack is supported, but without cross family translations (a.k.a NAT46 or NAT64)
 
