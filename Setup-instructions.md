@@ -4,14 +4,14 @@ This section describes two ways of testing Calico-VPP, the first one uses our te
 
 ## VM-based test cluster
 
-In order to test Calico-VPP, you can simply use our test infrastructure to deploy it on a 3-VM cluster.
-Requirements:
-- an Ubuntu 18.04 or 20.04 machine with (at least):
-  - 8 CPU
-  - 16 GB RAM
-  - 100GB disk
-  - kubectl installed: https://kubernetes.io/docs/tasks/tools/install-kubectl/
-  - docker installed: https://docs.docker.com/engine/install/ubuntu/
+In order to test Calico-VPP, you can simply use our test infrastructure to deploy it on a 3-VM cluster. Requirements are :
+
+- an Ubuntu 18.04 or 20.04 machine
+- 8 CPU
+- 16 GB RAM
+- 100GB disk
+- kubectl installed: https://kubernetes.io/docs/tasks/tools/install-kubectl/
+- docker installed: https://docs.docker.com/engine/install/ubuntu/
 
 If you are connected to a network that requires the use of a proxy server to reach the public ubuntu repositories, or that restricts the use of the Google public DNS servers, configure the following variables in your environment before running any of the commands below:
 ```
