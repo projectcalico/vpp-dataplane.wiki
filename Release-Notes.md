@@ -1,3 +1,7 @@
+### Calico-VPP v0.8.1
+* AF_XDP support
+* ICMP translation support (natOutgoing, serviceIP errors)
+
 ### Calico-VPP v0.8.0
 * VXLAN support
 * tun (L3) interfaces for containers instead of tap (L2)
