@@ -1,4 +1,4 @@
-## Existing cluster / baremetal setup
+## Requirements
 
 If you already have a clean Kubernetes cluster available for testing, ensure the following on all nodes:
 - At least 128 2MB hugepages are available
@@ -11,25 +11,43 @@ modprobe uio_pci_generic
 swapoff -a
 ````
 
+## Configuration
+
 Then start by getting the Calico-VPP YAML file:
 ```
 wget https://raw.githubusercontent.com/projectcalico/vpp-dataplane/release/v0.8.1-calicov3.15.1/yaml/generated/calico-base-latest.yaml
 ```
 
-Two things need to be configured in the ConfigMap that is defined at the top of this file:
-- The physical interface that VPP will use: `vpp_dataplane_interface`. This needs to be the name of a configured Linux interface. VPP will replicate the configuration of this interface, including addresses and routes.
-- The Kubernetes service CIDR: `service_prefix`. You can retrieve it by running:
-```kubectl cluster-info dump | grep -m 1 service-cluster-ip-range```
+Two things need to be configured in the ConfigMap that is defined at the bottom of this file:
+````yaml
+kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: calico-config
+  namespace: kube-system
+data:
+  service_prefix: 10.96.0.0/12
+  vpp_dataplane_interface: eth1
+  default_ipv4_pool_cidr: 172.16.0.0/16
+````
 
-You can additionally customize the IP range for the default Calico IPv4 pool, `default_ipv4_pool_cidr`.
+- `vpp_dataplane_interface` is the physical interface that VPP will use. This needs to be the name of a configured Linux interface. VPP will replicate the configuration of this interface, including addresses and routes.
+- `service_prefix` is the Kubernetes service CIDR. You can retrieve it by running:
+````sh
+kubectl cluster-info dump | grep -m 1 service-cluster-ip-range
+````
+- `default_ipv4_pool_cidr` allows you to customize the default Calico IPv4 pool. [More info in the calico documentation](https://docs.projectcalico.org/reference/node/configuration)
 
-We recommend creating a kustomization with the specific parameters for your cluster, so that you can simply apply these changes to future versions of Calico-VPP.
+## Deployment
 
-Then apply the configuration. If you edited the YAML file directly:
+You can directly edit the yaml file and apply the configuration.
 ```
 kubectl apply -f calico-base-latest.yaml
 ```
-Or if you created a kustomization in the current directory:
+
+But we recommend creating a kustomization with the specific parameters for your cluster, 
+so that you can simply apply these changes to future versions of Calico-VPP.
+You can find kustomize examples [here](https://github.com/projectcalico/vpp-dataplane/tree/master/yaml/overlays)
 ```
 kubectl kustomize . | kubectl apply -f -
 ```
