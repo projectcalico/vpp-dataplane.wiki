@@ -1,9 +1,10 @@
 ## Requirements
 
 If you already have a clean Kubernetes cluster available for testing, ensure the following on all nodes:
-- At least 128 2MB hugepages are available
-- The uio_pci_generic kernel module is loaded
+- At least 128 x 2MB-hugepages are available (`cat /proc/meminfo | grep HugePages_Free`)
+- The `uio_pci_generic` kernel module is loaded
 - Swap is disabled
+
 This can be done with:
 ````bash
 sysctl -w vm.nr_hugepages=128
@@ -53,3 +54,8 @@ kubectl kustomize . | kubectl apply -f -
 ```
 
 This will create the Calico resources and deploy a DaemonSet that runs VPP on all the nodes in the cluster, and configure the CNI to connect the new containers through VPP.
+
+## Further configuration
+
+* There are different ways to [configure the way vpp consumes its primary interface](https://github.com/projectcalico/vpp-dataplane/wiki/Main-interface-configuration)
+* Node to node transport can be [made to use IPsec](https://github.com/projectcalico/vpp-dataplane/wiki/Enabling-IPsec)
