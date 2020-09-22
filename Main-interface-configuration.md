@@ -66,6 +66,8 @@ spec:
               value: "af_packet"
 ````
 
+With kustomize use `kubectl kustomize ./yaml/overlays/af-packet | kubectl apply -f -`
+
 ## Using AF_XDP
 
 ⚠️ Ensure your kernel is at least `5.4` with `uname -r`
@@ -113,6 +115,8 @@ spec:
             - name: FELIX_XDPENABLED
               value: "false"
 ````
+
+With kustomize use `kubectl kustomize ./yaml/overlays/af-xdp | kubectl apply -f -`
 
 ## Using native drivers
 
