@@ -2,7 +2,8 @@ When enabled, the IPsec encryption provided by the VPP dataplane works by encryp
 
 Secondly, you need to create a Kubernetes secret that contains the PSK used for the IKEv2 exchange between the nodes. You can use this command to create a random PSK:
 ```
-kubectl  -n kube-system create secret generic calicovpp-ipsec-secret --from-literal=psk="$(dd if=/dev/urandom bs=1 count=36 2>/dev/null | base64)"
+kubectl -n kube-system create secret generic calicovpp-ipsec-secret \
+   --from-literal=psk="$(dd if=/dev/urandom bs=1 count=36 2>/dev/null | base64)"
 ```
 This command will generate a unique random key. You may also replace the part after `psk=` with a key of your choice.
 
