@@ -28,3 +28,9 @@ We also support a DPDK-based setup on AWS, that should provide better performanc
 ````
 kubectl kustomize yaml/overlays/eks-dpdk/ | kubectl -n kube-system apply -f -
 ````
+
+
+## Further configuration
+
+* [More info on how to configure the way vpp consumes its primary interface](https://github.com/projectcalico/vpp-dataplane/wiki/Main-interface-configuration)
+* Node to node transport can be [made to use IPsec](https://github.com/projectcalico/vpp-dataplane/wiki/Enabling-IPsec)
