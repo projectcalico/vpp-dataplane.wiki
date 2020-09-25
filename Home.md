@@ -12,8 +12,6 @@ This integration will not have any additional requirements compared to a regular
 
 The deployment should be as simple as applying a yaml file for a new cluster.
 
-An additional goal of this project is to propose to Calico the few changes required to have a fully pluggable dataplane interface (for instance [projectcalico/cni-plugin#818](https://github.com/projectcalico/cni-plugin/issues/818)).
-
 
 ## Setup instructions
 
