@@ -6,7 +6,7 @@ VPP Manager is a very light process responsible for the bootstrap of VPP, includ
 
 On startup, vpp-manager starts by determining the desired configuration for the VPP uplink by checking it's configuration in Linux, including addresses and routes. It then renders an appropriate configuration file for VPP, and starts the VPP process.
 
-Once VPP is running, vpp-manager connects to it using the API and starts configuring the uplink interface as it was configured in linux. Once this is done, it also restores connectivity to the host by creating a tap named `vpptap0`. The initial configuration of the interface is re-applied to `vpptap0`, but with the addresses changed to a /32 (or /128 in IPv6), and the previously directly connected subnets are turned into routes that go through VPP. All the routes' next hops are changed to a link local address configured on the VPP side of the tap. This effectively restores the connectivity of the host, so that the services running in the root network namespace (including kubelet for instance) can communicate normally with the outside.
+Once VPP is running, vpp-manager connects to it using the API and starts configuring the uplink interface as it was configured in linux. Once this is done, it configures the `vpptap0` interface in the host to restore its connectivity.
 
 Once it is running, vpp-manager forwards all received UNIX signals to VPP to handle graceful stops.
 
