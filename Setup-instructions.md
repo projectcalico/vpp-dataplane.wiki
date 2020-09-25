@@ -1,13 +1,21 @@
 ## Installing Calico-VPP on a kubernetes cluster
 
-This section describes various ways of testing Calico-VPP. If you want to try this CNI, we recommend using the VM-based setup for the sake of simplicity. If you already have your own cluster or want to test a specific hardware configuration, then a Baremetal setup would be best.
+This page will point you to the best way of testing Calico-VPP.
 
+If you want to try this CNI, we recommend using our [VM-based test setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-VM-based-cluster) for the sake of simplicity. This requires an Ubuntu 18.04 or 20.04 host, and will give you a small 3-VM cluster with virtio interfaces that you can play with.
+
+If you are using hosted kubernetes clusters in public clouds, we provide ready-to go configurations for the major cloud platforms:
+* [Amazon EKS](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-Amazon-EKS-cluster)
+* Google GKE: coming soon!
+* Azure AKS: coming soon!
+
+If the above doesn't apply and you want to test on a specific cluster, then you will need to define a custom configuration.
 * [Baremetal Cluster setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-baremetal-cluster)
-* [VM-based Cluster setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-VM-based-cluster)
-* [Amazon EKS Cluster setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-Amazon-EKS-cluster)
-* [Existing Calico Cluster Migration](https://github.com/projectcalico/vpp-dataplane/wiki/Migrating-an-existing-Calico-cluster-to-VPP)
 
+If you have a pre-existing Calico cluster, it is also possible to [migrate it to the VPP dataplane](https://github.com/projectcalico/vpp-dataplane/wiki/Migrating-an-existing-Calico-cluster-to-VPP).
 
 ## Testing
 
-You can now create pods and services on this kubernetes cluster, just as you would on any cluster. Pod interfaces will be tun interfaces provided by VPP.
+Once Calico-VPP is up and running, you should be able to create pods and services on this kubernetes cluster, just as you would on any cluster. VPP will handle all the container traffic. You can check that pods can reach each other, and that ServiceIPs are properly balanced across backend pods.
+
+You can use standard Calico tools such as [calicoctl](https://docs.projectcalico.org/getting-started/clis/calicoctl/install) to configure and monitor your network.
