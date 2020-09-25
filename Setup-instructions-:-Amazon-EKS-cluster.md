@@ -8,8 +8,9 @@ Beforehand, you should have
 
 ## Installing Calico-VPP on a EKS cluster
 
-First you'll need to setup you kubectl credentials, and disable the
-aws-node daemonset that conflicts with our CNI.
+First, make sure that no nodes are running in you EKS cluster. Deploying with running nodes will disrupt pods that are already running.
+
+Then you'll need to setup you kubectl credentials, and disable the aws-node daemonset that conflicts with our CNI.
 ````
 aws eks --region some-region update-kubeconfig --name your-cluster-name
 kubectl -n kube-system delete daemonset aws-node
