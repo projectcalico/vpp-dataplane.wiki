@@ -72,5 +72,5 @@ Here is the resulting logical network topology:
 
 The current alpha release has a number of limitations:
 - Calico policies are not yet implemented
-- DualStack is supported, but without cross family translations (a.k.a NAT46 or NAT64)
+- Dual stack is supported, but without cross family translations (a.k.a NAT46 or NAT64)
 
