@@ -4,7 +4,7 @@ Beforehand, you should have
 
 * The AWS CLI installed on your system
 * A version of kubectl installed, that support that of your EKS cluster
-* A EKS cluster running (without Fargate)
+* An EKS cluster configured (without Fargate)
 
 ## Installing Calico-VPP on a EKS cluster
 
