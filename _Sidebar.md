@@ -3,10 +3,10 @@
 [Release notes](https://github.com/projectcalico/vpp-dataplane/wiki/Release-Notes)
 
 [Getting started](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions)
-* [VM-based Cluster setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-VM-based-cluster)
-* [Amazon EKS Cluster setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-Amazon-EKS-cluster)
-* [Baremetal Cluster setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-DPDK-based-cluster)
-* [Existing Calico Cluster migration](https://github.com/projectcalico/vpp-dataplane/wiki/Migrating-an-existing-Calico-cluster-to-VPP)
+* [VM-based test setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-VM-based-cluster)
+* [Amazon EKS setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-Amazon-EKS-cluster)
+* [DPDK-based setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-DPDK-based-cluster)
+* [Existing Calico cluster migration](https://github.com/projectcalico/vpp-dataplane/wiki/Migrating-an-existing-Calico-cluster-to-VPP)
 
 Configuration
 * [Uplink interface config](https://github.com/projectcalico/vpp-dataplane/wiki/Main-interface-configuration)
