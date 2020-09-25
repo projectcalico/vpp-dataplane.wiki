@@ -1,3 +1,5 @@
+If you're encountering issues with Calico-VPP, feel free to reach out to us either on the [#vpp channel](https://calicousers.slack.com/archives/C017220EXU1) on the Calico slack, or by opening a new issue on this repository.
+
 ## Getting logs
 
 To get logs / shells on a running calico-vpp cluster, you can use the wrapper [vppdev.sh](https://github.com/projectcalico/vpp-dataplane/blob/master/test/scripts/vppdev.sh)
