@@ -4,7 +4,7 @@ Welcome to the Calico VPP dataplane wiki! This wiki documents the integration of
 
 The main goal of this integration is to accelerate the networking of k8s clusters that use Calico thanks to [FD.io VPP](https://fd.io/docs/vpp/master/). Nodes running the VPP dataplane will provide faster networking to their pods, without requiring any changes to the applications running in the pods. 
 
-This integration aims to be as transparent as possible. In particular, the VPP dataplane does not have any additional requirements compared to regular Calico. All the networking configuration, including traffic encapsulation, IP Pools, BGP Configuration, etc. will be done through regular Calico means. As a result, this wiki will only describe the VPP-specific configuration.
+This integration aims to be as transparent as possible. In particular, the VPP dataplane does not have any additional requirements compared to regular Calico. All the networking configuration, including traffic encapsulation, IP Pools, BGP Configuration, etc. will be done through regular Calico means. As a result, this wiki will only describe the VPP-specific elements.
 
 VPP-enabled nodes will also be entirely compatible with regular Calico nodes - meaning that it will be possible to have a cluster with some VPP-enabled nodes and some regular nodes. This makes it easy to migrate a cluster from Linux or eBPF Calico networking to VPP-accelerated networking.
 
