@@ -14,13 +14,7 @@ Finally, our goal is to make the deployment of Calico-VPP as simple as applying 
 
 ## Setup instructions
 
-This section describes various ways of testing Calico-VPP. If you want to try this CNI, we recommend using the VM-based setup for the sake of simplicity. If you already have your own cluster or want to test a specific hardware configuration, then a Baremetal setup would be best.
-
-* [Baremetal Cluster setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-baremetal-cluster)
-* [VM-based Cluster setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-VM-based-cluster)
-* [Amazon EKS Cluster setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-Amazon-EKS-cluster)
-* [Existing Calico Cluster Migration](https://github.com/projectcalico/vpp-dataplane/wiki/Migrating-an-existing-Calico-cluster-to-VPP)
-
+Interested in trying out Calico-VPP? Please see our [Getting started](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions) page for instructions on how to set it up.
 
 ## Software Architecture
 
