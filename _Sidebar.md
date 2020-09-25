@@ -9,7 +9,7 @@
 * [Existing Calico Cluster Migration](https://github.com/projectcalico/vpp-dataplane/wiki/Migrating-an-existing-Calico-cluster-to-VPP)
 
 Configuration
-* [Uplink interface config](https://github.com/projectcalico/vpp-dataplane/wiki/Main-interface-configuration)
+* [Uplink interface configuration](https://github.com/projectcalico/vpp-dataplane/wiki/Main-interface-configuration)
 * [Enabling IPsec](https://github.com/projectcalico/vpp-dataplane/wiki/Enabling-IPsec)
 
 [Troubleshooting](https://github.com/projectcalico/vpp-dataplane/wiki/Debugging)
