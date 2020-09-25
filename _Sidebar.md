@@ -2,7 +2,7 @@
 
 [Release notes](https://github.com/projectcalico/vpp-dataplane/wiki/Release-Notes)
 
-[Setup instructions](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions)
+[Getting started](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions)
 * [VM-based Cluster setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-VM-based-cluster)
 * [Amazon EKS Cluster setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-Amazon-EKS-cluster)
 * [Baremetal Cluster setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-baremetal-cluster)
