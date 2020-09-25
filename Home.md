@@ -14,7 +14,7 @@ Finally, our goal is to make the deployment of Calico-VPP as simple as applying 
 
 ## Setup instructions
 
-Interested in trying out Calico-VPP? Please see our [Getting started](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions) page for instructions on how to set it up.
+Interested in trying out Calico-VPP? Please see our [Getting started](https://github.com/projectcalico/vpp-dataplane/wiki/Getting-started) page for instructions on how to set it up.
 
 ## Software Architecture
 
