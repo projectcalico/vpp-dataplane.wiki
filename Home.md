@@ -1,21 +1,20 @@
-Welcome to the Calico VPP dataplane wiki!
+Welcome to the Calico VPP dataplane wiki! This wiki documents the integration of VPP, a fast userspace networking stack, as a dataplane for Calico.
 
 ## Integration goals
 
-The goal of the Calico/VPP integration is to accelerate the networking of k8s clusters that use Calico thanks to [FD.io VPP](https://fd.io/docs/vpp/master/). Nodes running this integration will provide faster networking to their pods, and pods will optionally be able to require `memif` packet interfaces for optimized user-space networking.
+The main goal of this integration is to accelerate the networking of k8s clusters that use Calico thanks to [FD.io VPP](https://fd.io/docs/vpp/master/). Nodes running the VPP dataplane will provide faster networking to their pods, without requiring any changes to the applications running in the pods. 
 
-Additionally, users of this integration will benefit from VPP differentiators, including top performance, great observability and flexible encapsulations.
+This integration aims to be as transparent as possible. In particular, the VPP dataplane does not have any additional requirements compared to regular Calico. All the networking configuration, including traffic encapsulation, IP Pools, BGP Configuration, etc. will be done through regular Calico means. As a result, this wiki will only describe the VPP-specific configuration.
 
-VPP-enabled nodes will be compatible with regular Calico nodes - meaning that it will be possible to have a cluster with some VPP-enabled nodes and some regular nodes, and that it will be easy to migrate a cluster from regular Calico networking to VPP-accelerated networking.
+VPP-enabled nodes will also be entirely compatible with regular Calico nodes - meaning that it will be possible to have a cluster with some VPP-enabled nodes and some regular nodes. This makes it easy to migrate a cluster from Linux or eBPF Calico networking to VPP-accelerated networking.
 
-This integration will not have any additional requirements compared to a regular Calico setup. In particular, it will not be required for the nodes to have a management network interface distinct from the dataplane one, although having one could make node management simpler.
+In addition to that, the VPP Dataplane will provide additional features that are not available in Calico. For instance, we currently support very fast container traffic encryption with IPsec. Network intensive applications will also be able to require `memif` packet interfaces for optimized user-space networking.
 
-The deployment should be as simple as applying a yaml file for a new cluster.
-
+Finally, our goal is to make the deployment of Calico-VPP as simple as applying a YAML file through kubectl.
 
 ## Setup instructions
 
-This describes the various ways of testing Calico-VPP. If you want to try this CNI, we recommand using the VM-based setup for the sake of simplicity. If you already have your own cluster or want to test a specific hardware configuration, then a Baremetal setup would be best.
+This section describes various ways of testing Calico-VPP. If you want to try this CNI, we recommend using the VM-based setup for the sake of simplicity. If you already have your own cluster or want to test a specific hardware configuration, then a Baremetal setup would be best.
 
 * [Baremetal Cluster setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-baremetal-cluster)
 * [VM-based Cluster setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-VM-based-cluster)
