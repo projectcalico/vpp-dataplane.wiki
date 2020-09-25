@@ -66,7 +66,7 @@ Services load balancing is implemented with NAT rules in VPP, in a very similar 
 
 Here is the resulting logical network topology:
 
-![Network architecture](https://user-images.githubusercontent.com/4441775/94295587-bada4a00-ff61-11ea-86ea-6df87bd6d341.png)
+![Network architecture](https://user-images.githubusercontent.com/4441775/94295769-0987e400-ff62-11ea-9f34-26674b72ec49.png)
 
 ## Known limitations
 
