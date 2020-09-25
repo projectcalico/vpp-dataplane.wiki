@@ -2,7 +2,7 @@
 
 [Release notes](https://github.com/projectcalico/vpp-dataplane/wiki/Release-Notes)
 
-[Getting started](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions)
+[Getting started](https://github.com/projectcalico/vpp-dataplane/wiki/Getting-started)
 * [VM-based test setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-VM-based-cluster)
 * [Amazon EKS setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-Amazon-EKS-cluster)
 * [DPDK-based setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-DPDK-based-cluster)
