@@ -9,8 +9,8 @@ If you are using hosted kubernetes clusters in public clouds, we provide ready-t
 * Google GKE: coming soon!
 * Azure AKS: coming soon!
 
-If the above doesn't apply and you want to test on a specific cluster, then you will need to define a custom configuration.
-* [Baremetal Cluster setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-baremetal-cluster)
+If the above doesn't apply and you want to test on a specific cluster, then the simplest way to go is to use a DPDK-based cluster.
+* [DPDK-based Cluster setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-DPDK-based-cluster)
 
 If you have a pre-existing Calico cluster, it is also possible to [migrate it to the VPP dataplane](https://github.com/projectcalico/vpp-dataplane/wiki/Migrating-an-existing-Calico-cluster-to-VPP).
 
