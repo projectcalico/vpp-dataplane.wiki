@@ -1,0 +1,1 @@
+This page has moved to [Getting started](https://github.com/projectcalico/vpp-dataplane/wiki/Getting-started).
