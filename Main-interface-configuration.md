@@ -1,7 +1,7 @@
 You can choose different ways to consume the node's main interface, for the sake of performance and/or simplicity. Here are the main supported configurations.
 
 * `DPDK` the interface is removed from linux and consumed with the dpdk library. Performance and support are good, but setup can be hard 
-* `AF_PACKET` the interface stays in linux which passes packets to VPP. Performance is low, but it works out of the box. 
+* `AF_PACKET` the interface stays in linux which passes packets to VPP. Performance is low, but it works out of the box with any interface
 * `AF_XDP` packets are passed via eBPF. This requires a `>=5.4` kernel, but works out of the box with good performance
 * `native drivers` bring better performance than `DPDK` but are also quite complex to setup
 
