@@ -1,24 +1,86 @@
 If you're encountering issues with Calico-VPP, feel free to reach out to us either on the [#vpp channel](https://calicousers.slack.com/archives/C017220EXU1) on the Calico slack, or by opening a new issue on this repository.
 
-## Getting logs
+## Installing calivppctl
 
-To get logs / shells on a running calico-vpp cluster, you can use the wrapper [vppdev.sh](https://github.com/projectcalico/vpp-dataplane/blob/master/test/scripts/vppdev.sh)
+`calivppctl` is a helper bash script shipped alongside vpp container images. It can be installed to your host with the following methods, and helps collecting logs and debugging a running cluster with CalicoVPP installed.
 
+* With curl 
 ````bash
-./vppdev.sh log node myk8node1                      # This prints the logs for the vpp-calico-agent, programming serviceIPs, BGP, ... in VPP
-./vppdev.sh log vpp myk8node1                       # This prints the VPP logs
-kubectl -n kube-system logs calico-vpp-node-abba123 # This gives you calico logs
+curl https://raw.githubusercontent.com/projectcalico/vpp-dataplane/master/test/scripts/vppdev.sh \
+  | sudo tee /usr/bin/calivppctl
+sudo chmod +x /usr/bin/calivppctl
+````
+* With docker (and a cluster with calico-vpp runnning)
+````bash
+vppcontainer=$(docker ps | grep vpp_calico-vpp | awk '{ print $1 }')
+sudo docker cp ${vppcontainer}:/usr/bin/calivppctl /usr/bin/calivppctl
+````
+* With kubectl (and a cluster with calico-vpp runnning)
+````bash
+vpppod=$(kubectl -n kube-system get pods -o wide | grep calico-vpp-node- | awk '{ print $1 }' | head -1)
+kubectl -n kube-system exec -it ${vpppod} -c vpp -- cat /usr/bin/calivppctl | sudo tee /usr/bin/calivppctl > /dev/null
+sudo chmod +x /usr/bin/calivppctl
+````
+
+
+## Troubleshooting
+
+### Kubernetes Cluster
+
+First you need to make sure Kubernetes is up and running. 
+- `sudo service kubelet status` should give you a first hint. 
+- Issues should be reported in `sudo journalctl -u kubelet -r -n200`
+
+⚠️ Kubernetes does not run with swap on
+
+### Starting calico-vpp Daemon set
+
+Once the cluster is correctly started, the next issue can come from the Daemonset configuration. 
+Best is to start by inspecting the pods : are they running correctly ?
+Usually configuration issues (available hugepages, memory, ...) will be reported here
+````bash
+kubectl -n kube-system describe pod/calico-vpp-node-XXXX
+````
+
+⚠️ If at this point you don't have enough hugepages, you'll have to restart kubelet
+after allocating them for taking it into account (a.k.a `sudo service kubelet restart`)
+
+### Having VPP up and running
+
+Once the pods don't report any issue, the pods should have started. There are two
+containers for each node : VPP that starts the vpp process and setups connectivity,
+and the agent handling serviceIPs, BGP, ...
+
+First check VPP is running correctly. If the connectivity configuration, interface naming
+is not correct, this will be reported here. Once this is running, you should be able to ping your other nodes through VPP.
+````bash
+# Print VPP's log : basic connectivity and NIC configuration
+calivppctl log -vpp myk8node1
+````
+
+Then you can check for any issues reported by the Agent (e.g. BGP listen issue
+if the port is already taken, or missing configuration pieces). If this doesn't 
+show any errors, you should be able to `nslookup kubernetes.default` from pods.
+````bash
+# Print the logs for the CalicoVPP Agent, programming serviceIPs, BGP, ...
+calivppctl log -agent myk8node1
+````
+
+If all this doesn't play well you can always use the export to generate an export.tar.gz
+bundle and ask for help on the [#vpp channel](https://calicousers.slack.com/archives/C017220EXU1)
+````bash
+calivppctl export
 ````
 
 ## Accessing VPP cli
 
-To enter a given node's VPP cli use :
+For further debugging, tracing packets and inspecting VPP's internals, you can 
+get a vpp shell using the following
 ````bash
-./vppdev.sh vppctl myk8node1
+calivppctl vppctl myk8node1
 ````
 
 You can read [the CLI reference](https://fd.io/docs/vpp/master/reference/cmdreference/index.html)
-
 Or [how to do packet tracing](https://fd.io/docs/vpp/master/usecases/contiv/vpp_packet_tracing_k8s)
 
 ## Crashs & coredumps
