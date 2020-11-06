@@ -80,8 +80,39 @@ get a vpp shell using the following
 calivppctl vppctl myk8node1
 ````
 
-You can read [the CLI reference](https://fd.io/docs/vpp/master/reference/cmdreference/index.html)
-Or [how to do packet tracing](https://fd.io/docs/vpp/master/usecases/contiv/vpp_packet_tracing_k8s)
+### Listing interfaces and basics
+
+To list existing interfaces and basic counters use
+````bash
+show int
+show int addr
+````
+To get more insights on the main interface (e.g. if you're using dpdk) you can check
+for errors & drops in
+````bash
+show hardware-interfaces
+````
+Other places to look for errors 
+````bash
+show log       # VPP startup log
+show err       # Prints out packet counters (not always actual errors, but includes drops)
+show buffers   # You should have non zero free buffers, otherwise traffic won't flow
+````
+
+Finally you can start tracing packets (but it's not exactly tcpdump 😨)
+This should show you what happened to packets coming from containers (`tun` interfaces)
+````bash
+trace add virtio-input 20
+show trace
+clear trace    # if you want to trace something else
+````
+
+To capture packets form the PHY you can use the same cli but with a different source node
+a.k.a `dpdk-input` `af-packet-input` `af_xdp-input` `avf-input` instead of `virtio-input`.
+`show run` should give you a hint of the `X-input` node you want to trace from.
+
+If you want to dig more, you can read [the CLI reference](https://fd.io/docs/vpp/master/reference/cmdreference/index.html)
+and [how to do packet tracing](https://fd.io/docs/vpp/master/usecases/contiv/vpp_packet_tracing_k8s)
 
 ## Crashs & coredumps
 
