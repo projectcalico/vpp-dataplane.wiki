@@ -129,7 +129,7 @@ metadata:
       env:
       - name: CALICOVPP_CORE_PATTERN
         value: "/home/hostuser/vppcore.%e.%p"
-      volumeMounts
+      volumeMounts:
       - name: userhome
         mountPath: /home/hostuser
 
