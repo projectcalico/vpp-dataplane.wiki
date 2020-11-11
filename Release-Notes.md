@@ -1,3 +1,7 @@
+### Calico-VPP v0.8.2
+* State reconciliation : allow calico-vpp agent restart
+* Added several performance tuning parameters
+
 ### Calico-VPP v0.8.1
 * AF_XDP support
 * ICMP translation support (natOutgoing, serviceIP errors)
