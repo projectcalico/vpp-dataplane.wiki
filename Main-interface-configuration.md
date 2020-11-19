@@ -1,55 +1,20 @@
 You can choose different ways to consume the node's main interface, for the sake of performance and/or simplicity. Here are the main supported configurations.
 
-* `DPDK` the interface is removed from linux and consumed with the dpdk library. Performance and support are good, but setup can be hard 
+* `virtio` the interface is consumed with a native VPP driver. Performance is good and setup simple, but only virtio interfaces are supported.
+* `avf` we create a virtual function and consume it with a native VPP driver. Performance is good and setup simple, but only intel AVF interfaces are supported.
 * `AF_PACKET` the interface stays in linux which passes packets to VPP. Performance is low, but it works out of the box with any interface
 * `AF_XDP` packets are passed via eBPF. This requires a `>=5.4` kernel, but works out of the box with good performance
-* `native drivers` bring better performance than `DPDK` but are also quite complex to setup
+* `dpdk` the interface is removed from linux and consumed with the dpdk library. Performance and support are good, but setup can be hard
+* `native drivers` bring better performance than `dpdk` but are quite complex to setup
 
-## Using DPDK
+## General mechanics
 
-This is the default setup, in the config yaml the `calico-config` ConfigMap looks like this :
+The main interface configuration is controlled by a variable named `CALICOVPP_NATIVE_DRIVER` that is passed to the `vpp` container.
+You can edit the yaml as follows or use the overlays provided in `./yaml/overlays/*`.
 
-````yaml
-vpp_config_template: |-
-    unix {
-      nodaemon
-      full-coredump
-      cli-listen /var/run/vpp/cli.sock
-    }
-    api-trace { on }
-    cpu {
-        main-core 1
-        workers 0
-    }
-    socksvr {
-        socket-name /var/run/vpp/vpp-api.sock
-    }
-    dpdk {
-      dev __PCI_DEVICE_ID__ { num-rx-queues 1  num-tx-queues 1 }
-    }
-    plugins {
-        plugin default { enable }
-        plugin calico_plugin.so { enable }
-    }
-````
+By default, leaving `CALICOVPP_NATIVE_DRIVER` empty (or unspecified) will try all drivers that correspond to your setup, starting with the most performant. You'll still
+need to allocate hugepages if you want e.g. Virtio to work.
 
-## Using AF_PACKET
-
-In order to use AF_PACKET in the deployment, you should remove the `dpdk { ... }` section in `vpp_config_template` and update the `plugins { ... }` definitions as follows.
-
-````yaml
-vpp_config_template: |-
-    ...
-    # removed dpdk { ... }
-    ...
-    plugins {
-        plugin default { enable }
-        plugin calico_plugin.so { enable }
-        plugin dpdk_plugin.so { disable }
-    }
-````
-
-You should also pass `CALICOVPP_NATIVE_DRIVER = af_packet` to the `vpp` container
 ````yaml
 kind: DaemonSet
 apiVersion: apps/v1
@@ -66,13 +31,7 @@ spec:
               value: "af_packet"
 ````
 
-With kustomize use `kubectl kustomize ./yaml/overlays/af-packet | kubectl apply -f -`
-
-## Using AF_XDP
-
-⚠️ Ensure your kernel is at least `5.4` with `uname -r`
-
-In order to use AF_XDP in the deployment, you should remove the `dpdk { ... }` section in `vpp_config_template` and update the `plugins { ... }` definitions as follows.
+For most deployments (except for DPDK) you should ensure that the vpp configuration stanza has DPDK disabled
 
 ````yaml
 vpp_config_template: |-
@@ -86,7 +45,33 @@ vpp_config_template: |-
     }
 ````
 
-* You should also pass `CALICOVPP_NATIVE_DRIVER = af_xdp` to the `vpp` container. 
+## Using the native Virtio driver
+
+You can use this driver if your physical interface is virtio [`cd /sys/bus/pci/devices/<PCI_ID>/driver/ ; pwd` gives `... virtio-net`]
+
+* Ensure you have hugepages available on your system (`sysctl -w vm.nr_hugepages=1024`)
+* Ensure `vfio-pci` is loaded (`sudo modprobe vfio-pci`)
+
+* Pass `CALICOVPP_NATIVE_DRIVER = virtio` to the `vpp` container.
+* Also ensure that your vpp config has no `dpdk` stanza and its plugin disabled.
+* Optionally `CALICOVPP_RX_QUEUES` controls the number of queues used, `CALICOVPP_RING_SIZE` their size.
+
+## Using the native AVF driver
+
+You can use this driver if your physical interface is supported by AVF [`cd /sys/bus/pci/devices/<PCI_ID>/driver/ ; pwd` gives `... i40e`]
+
+* Ensure `vfio-pci` is loaded (`sudo modprobe vfio-pci`)
+
+* Pass `CALICOVPP_NATIVE_DRIVER = avf` to the `vpp` container.
+* Also ensure that your vpp config has no `dpdk` stanza and its plugin disabled.
+* Optionally `CALICOVPP_RX_QUEUES` controls the number of queues used, `CALICOVPP_RING_SIZE` their size.
+
+## Using AF_XDP
+
+⚠️ Ensure your kernel is at least `5.4` with `uname -r`
+
+* Pass `CALICOVPP_NATIVE_DRIVER = af_xdp` to the `vpp` container.
+* Also ensure that your vpp config has no `dpdk` stanza and its plugin disabled.
 * Optionally `CALICOVPP_RX_QUEUES` controls the number of queues used, `CALICOVPP_RING_SIZE` their size.
 * `CALICOVPP_RX_MODE` controls whether we busy-poll the interface (`polling`), only use interrupts to wake us up (`interrupt`) or switch between both depending on the load (`adaptive`)
 * Finally `FELIX_XDPENABLED` should be set to `false` otherwise felix will periodically cleanup our state
@@ -118,11 +103,52 @@ spec:
 
 With kustomize use `kubectl kustomize ./yaml/overlays/af-xdp | kubectl apply -f -`
 
-## Using native drivers
+## Using AF_PACKET
 
-We'll take the example of the AVF driver for this, but any vpp driver can be used.
+* Pass `CALICOVPP_NATIVE_DRIVER = af_packet` to the `vpp` container
+* Also ensure that your vpp config has no `dpdk` stanza and its plugin disabled.
 
-Same as before, you should remove the `dpdk { ... }` section in `vpp_config_template` and update the `plugins { ... }` definitions as follows. And also add a `exec /etc/vpp/startup.exec` entry in `unix { .. }`
+You can also use `kubectl kustomize ./yaml/overlays/af-packet | kubectl apply -f -`
+
+## Using DPDK
+
+* Ensure you have hugepages available on your system (`sysctl -w vm.nr_hugepages=1024`)
+* Pass `CALICOVPP_NATIVE_DRIVER = none` to the `vpp` container
+* The vpp config in the `calico-config` ConfigMap should look like the following, with `__PCI_DEVICE_ID__` automatically populated with that of `CALICOVPP_INTERFACE` at startup.
+* `CALICOVPP_RX_QUEUES` and `CALICOVPP_RING_SIZE` have no more effect. They are controlled by their counterparts in the `dpdk {}` stanza namely `num-rx-queues` and `num-rx-desc`
+
+````yaml
+vpp_config_template: |-
+    unix {
+      nodaemon
+      full-coredump
+      cli-listen /var/run/vpp/cli.sock
+    }
+    api-trace { on }
+    cpu {
+        main-core 1
+        workers 0
+    }
+    socksvr {
+        socket-name /var/run/vpp/vpp-api.sock
+    }
+    dpdk {
+      dev __PCI_DEVICE_ID__ { num-rx-queues 1  num-tx-queues 1 }
+    }
+    plugins {
+        plugin default { enable }
+        plugin calico_plugin.so { enable }
+    }
+````
+
+
+## Using native drivers with vpp's CLI
+
+This is a rather advanced/experimental setup, we'll take the example of the AVF driver for this, using vpp cli, but any vpp driver can be used.
+
+* Pass `CALICOVPP_NATIVE_DRIVER = none` to the `vpp` container
+* Same as before, you should remove the `dpdk { ... }` section in `vpp_config_template` and update the `plugins { ... }` definitions as follows.
+* Also add a `exec /etc/vpp/startup.exec` entry in `unix { .. }`
 
 ````yaml
 vpp_config_template: |-
@@ -159,4 +185,4 @@ spec:
               value: "create interface avf 0000:ab:cd.1 num-rx-queues 1"
 ````
 
-In the specific case of the AVF driver, the PCI id must belong to a VF that can be created with the `avf.sh` [script](https://github.com/projectcalico/vpp-dataplane/blob/master/test/baremetal/utils/avf.sh)
+In the specific case of the AVF driver, the PCI id must belong to a VF that can be created with the `avf.sh` [script](https://github.com/projectcalico/vpp-dataplane/blob/master/test/baremetal/utils/avf.sh). But you can now directly use the `CALICOVPP_NATIVE_DRIVER=avf` in the config file without resorting to writing those scripts. 
