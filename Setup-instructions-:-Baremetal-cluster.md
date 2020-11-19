@@ -11,6 +11,7 @@ sysctl -w vm.nr_hugepages=128
 modprobe vfio-pci
 swapoff -a
 ````
+You might also run with less requirements depending on your [primary interface configuration](https://github.com/projectcalico/vpp-dataplane/wiki/Main-interface-configuration)
 
 ## Configuration
 
