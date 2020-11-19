@@ -2,13 +2,13 @@
 
 If you already have a clean Kubernetes cluster available for testing, ensure the following on all nodes:
 - At least 128 x 2MB-hugepages are available (`cat /proc/meminfo | grep HugePages_Free`)
-- The `uio_pci_generic` kernel module is loaded
-- Swap is disabled
+- The `vfio-pci` (or `uio_pci_generic`) kernel module is loaded
+- Swap is disabled (k8 requirement which should already be true)
 
 This can be done with:
 ````bash
 sysctl -w vm.nr_hugepages=128
-modprobe uio_pci_generic
+modprobe vfio-pci
 swapoff -a
 ````
 
