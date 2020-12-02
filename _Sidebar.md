@@ -5,7 +5,7 @@
 [Getting started](https://github.com/projectcalico/vpp-dataplane/wiki/Getting-started)
 * [VM-based test setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-VM-based-cluster)
 * [Amazon EKS setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-Amazon-EKS-cluster)
-* [DPDK-based setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-DPDK-based-cluster)
+* [Baremetal setup](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-Baremetal-cluster)
 * [Existing Calico cluster migration](https://github.com/projectcalico/vpp-dataplane/wiki/Migrating-an-existing-Calico-cluster-to-VPP)
 
 Configuration
