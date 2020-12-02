@@ -17,7 +17,7 @@ You might also run with less requirements depending on your [primary interface c
 
 Then start by getting the Calico-VPP YAML file:
 ```
-wget https://raw.githubusercontent.com/projectcalico/vpp-dataplane/release/v0.9.0-calicov3.15.1/yaml/generated/calico-base-latest.yaml
+wget https://raw.githubusercontent.com/projectcalico/vpp-dataplane/release/v0.9.0-calicov3.15.1/yaml/generated/calico-vpp-af-packet.yaml
 ```
 
 Two things need to be configured in the ConfigMap that is defined at the bottom of this file:
