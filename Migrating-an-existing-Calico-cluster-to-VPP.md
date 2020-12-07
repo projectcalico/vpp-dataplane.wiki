@@ -6,7 +6,7 @@ Before attempting a migration to the VPP dataplane, ensure that your cluster is 
 
 ## Migrating nodes to the VPP dataplane
 
-Before you get started with the migration, you should define a Calico-VPP configuration for your cluster. The simplest way to do so in most cases is to use a [DPDK-based configuration](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-DPDK-based-cluster).
+Before you get started with the migration, you should define a Calico-VPP configuration for your cluster. The simplest way to do so in most cases is to use a [Baremetal configuration](https://github.com/projectcalico/vpp-dataplane/wiki/Setup-instructions-:-Baremetal-cluster).
 
 The process to deploy VPP on some nodes in a Kubernetes / Calico cluster is the following:
 - Add an annotation to all the nodes in the cluster, such as `calico-vpp: disabled`
