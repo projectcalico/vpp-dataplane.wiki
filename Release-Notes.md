@@ -1,3 +1,14 @@
+### Calico-VPP v0.10.0
+* MTU configuration
+* Wireguard support (inter-operable with calico linux/eBPF nodes)
+* Updated yaml templates
+
+### Calico-VPP v0.9.0
+* Driver autodetection & unified integration
+* Integrated support for VPP native AVF driver
+* Calico Policies support alpha
+* Usability improvements
+
 ### Calico-VPP v0.8.2
 * State reconciliation : allow calico-vpp agent restart
 * Added several performance tuning parameters
