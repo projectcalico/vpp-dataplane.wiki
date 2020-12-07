@@ -16,8 +16,13 @@ You might also run with less requirements depending on your [primary interface c
 ## Configuration
 
 Then start by getting the Calico-VPP YAML file:
-```
-wget https://raw.githubusercontent.com/projectcalico/vpp-dataplane/release/v0.9.0-calicov3.15.1/yaml/generated/calico-vpp-af-packet.yaml
+```bash
+# If you have hugepages available on your machines
+wget https://raw.githubusercontent.com/projectcalico/vpp-dataplane/release/\
+v0.10.0-calicov3.15.1/yaml/generated/calico-vpp.yaml
+# If not
+wget https://raw.githubusercontent.com/projectcalico/vpp-dataplane/release/\
+v0.10.0-calicov3.15.1/yaml/generated/calico-vpp-nohuge.yaml
 ```
 
 Two things need to be configured in the ConfigMap that is defined at the bottom of this file:
@@ -31,6 +36,7 @@ data:
   service_prefix: 10.96.0.0/12
   vpp_dataplane_interface: eth1
   default_ipv4_pool_cidr: 172.16.0.0/16
+  vpp_uplink_driver: ""
 ````
 
 - `vpp_dataplane_interface` is the physical interface that VPP will use. This needs to be the name of a configured Linux interface. VPP will replicate the configuration of this interface, including addresses and routes.
@@ -39,6 +45,13 @@ data:
 kubectl cluster-info dump | grep -m 1 service-cluster-ip-range
 ````
 - `default_ipv4_pool_cidr` allows you to customize the default Calico IPv4 pool. [More info in the calico documentation](https://docs.projectcalico.org/reference/node/configuration)
+- `vpp_uplink_driver` Configures how VPP grabs the physical interface, available values are :
+  * `""` : will select try the drivers starting with the fastest
+  * `avf` : use the native AVF driver
+  * `virtio` : use the native virtio driver (requires hugepages)
+  * `af_xdp` : use AF_XDP sock family (require at least kernel 5.4)
+  * `af_packet` : use AF_PACKET sock family (slow but failsafe)
+  * `none` : dont configure connectivity
 
 ## Deployment
 
