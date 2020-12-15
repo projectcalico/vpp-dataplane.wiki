@@ -1,0 +1,76 @@
+If your traffic happens to be dropped between two of your pods, you can use VPP's trace to find out what is happening to it.
+
+## Adding a trace / capturing traffic
+
+First you need to connect to the VPPctl 
+* [Install calicovppctl](https://github.com/projectcalico/vpp-dataplane/wiki/Debugging)
+* Run `calicovppctl vppctl NODENAME`
+* That will give you a shell inside VPP
+
+### Traffic from a pod
+
+The following snippet will allow you to capture all traffic coming from containers on a particular node, grep from a specific packet, 
+and see what happened to it.
+````bash
+calicovppctl vppctl NODENAME trace add virtio-input 500
+# generate some traffic
+calicovppctl vppctl NODENAME show trace max 500 > somefile
+cat somefile | grep '1.2.3.4 -> 5.6.7.8' -A40 -B40
+````
+
+### Traffic from the phy
+
+If you want to capture traffic coming from the physical NIC, you should use `trace add` but with a different source node a.k.a `dpdk-input` `af-packet-input` `af_xdp-input` `avf-input` instead of `virtio-input`. 
+
+`show run` should give you a hint of the `X-input` node you want to trace from.
+
+## Traffic received in the pods
+
+In order to inspect traffic actually received by the pods if you have `tcpdump` installed in the pod and simply `tcpdump eth0` inside the pod.
+
+### tcpdump only on the host
+
+* provided that you have `tcpdump` installed on the host, you could use nsenter to attach to the pod's network namespace and use the host's `tcpdump` against the container's interface.
+
+This works on docker as follows :
+````bash
+# Find the container ID you want to inspect
+$ docker ps
+CONTAINER ID        IMAGE                        COMMAND                CREATED              STATUS              PORTS               NAMES
+4c01db0b339c        ubuntu:12.04                 bash                   17 seconds ago       Up 16 seconds       3300-3310/tcp       webapp
+
+# Get the container PID out of it
+$ docker inspect --format '{{ .State.Pid }}' 4c01db0b339c
+12345
+
+# Attach
+$ sudo nsenter -t 12345 -n bash
+````
+
+### No tcpdump, but we have python !
+
+Open an AF_PACKET socket in python with the following code
+and run it attached to the running namespace as previously.
+````python
+#!/usr/bin/env python
+from socket import *
+from struct import unpack
+
+IFNAME = "eth0"
+N_PKT = 50
+
+sock = socket(AF_PACKET, SOCK_DGRAM, 0x0800)
+sock.bind((IFNAME, 0x0800))
+for _ in range(N_PKT):
+    data = sock.recvfrom(1500, 0)[0]
+    src_addr = inet_ntop(AF_INET, data[12:16])
+    dst_addr = inet_ntop(AF_INET, data[16:20])
+    src_port, = unpack("!H", data[20:22])
+    dst_port, = unpack("!H", data[22:24])
+    data_len, = unpack("!H", data[24:26])
+    cksum, = unpack("!H", data[26:28])
+
+    print("%s:%d -> %s:%d len %d cs %d" % (src_addr, src_port, dst_addr, dst_port, data_len, cksum))
+````
+
+
