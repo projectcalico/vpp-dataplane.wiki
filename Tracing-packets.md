@@ -32,7 +32,7 @@ If you want to capture traffic coming from the physical NIC, you should use `tra
 
 In order to inspect traffic actually received by the pods if you have `tcpdump` installed in the pod and simply `tcpdump eth0` inside the pod.
 
-### tcpdump only on the host
+### Tcpdump only available on the host
 
 * provided that you have `tcpdump` installed on the host, you could use nsenter to attach to the pod's network namespace and use the host's `tcpdump` against the container's interface.
 
