@@ -12,9 +12,13 @@ First you need to connect to the VPPctl
 The following snippet will allow you to capture all traffic coming from containers on a particular node, grep from a specific packet, 
 and see what happened to it.
 ````bash
+# Make sure that the trace buffer is clean in VPP
+calicovppctl vppctl NODENAME trace clear
+# Add a trace from the virtio-input input-node
 calicovppctl vppctl NODENAME trace add virtio-input 500
 # generate some traffic
 calicovppctl vppctl NODENAME show trace max 500 > somefile
+# Grep for your IPs
 cat somefile | grep '1.2.3.4 -> 5.6.7.8' -A40 -B40
 ````
 
