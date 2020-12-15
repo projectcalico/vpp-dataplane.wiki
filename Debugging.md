@@ -111,8 +111,7 @@ To capture packets form the PHY you can use the same cli but with a different so
 a.k.a `dpdk-input` `af-packet-input` `af_xdp-input` `avf-input` instead of `virtio-input`.
 `show run` should give you a hint of the `X-input` node you want to trace from.
 
-If you want to dig more, you can read [the CLI reference](https://fd.io/docs/vpp/master/reference/cmdreference/index.html)
-and [how to do packet tracing](https://fd.io/docs/vpp/master/usecases/contiv/vpp_packet_tracing_k8s)
+[Check this page for more information](https://github.com/projectcalico/vpp-dataplane/wiki/Tracing-packets)
 
 ## Crashs & coredumps
 
