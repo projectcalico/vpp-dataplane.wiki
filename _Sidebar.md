@@ -13,6 +13,7 @@ Configuration
 * [Enabling IPsec](https://github.com/projectcalico/vpp-dataplane/wiki/Enabling-IPsec)
 
 [Troubleshooting](https://github.com/projectcalico/vpp-dataplane/wiki/Debugging)
+* [Tracing packets](https://github.com/projectcalico/vpp-dataplane/wiki/Tracing-packets)
 
 Reference
 * [Implementation details](https://github.com/projectcalico/vpp-dataplane/wiki/Implementation-details)
