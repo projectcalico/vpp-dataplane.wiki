@@ -77,6 +77,8 @@ for _ in range(N_PKT):
     print("%s:%d -> %s:%d len %d cs %d" % (src_addr, src_port, dst_addr, dst_port, data_len, cksum))
 ````
 
+You can use `echo "the python blob" | sudo nsenter -t <thePID> -n python`
+
 ## Traffic to the k8s agent
 
 As the kubelet agent runs directly on the host without a network namespace, pods talking to it (e.g. coredns resolvers) would go through a specific path. Packets destined to it will be caught by VPP's punt mechanism, and will be forwarded to the host through a tun interface called `vpptap0`.
