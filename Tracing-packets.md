@@ -77,6 +77,14 @@ for _ in range(N_PKT):
     print("%s:%d -> %s:%d len %d cs %d" % (src_addr, src_port, dst_addr, dst_port, data_len, cksum))
 ````
 
+## Traffic to the k8s agent
+
+As the kubelet agent runs directly on the host without a network namespace, pods talking to it (e.g. coredns resolvers) would go through a specific path. Packets destined to it will be caught by VPP's punt mechanism, and will be forwarded to the host through a tun interface called `vpptap0`.
+
+To debug traffic within VPP, use the trace & check that traffic is correctly punted to a tun interface corresponding to `vpptap0` in linux.
+
+On the host, simply use `tcpdump -ni vpptap0`
+
 ## Further documentation
 
 If you want to dig more, you can read [the CLI reference](https://fd.io/docs/vpp/master/reference/cmdreference/index.html)
