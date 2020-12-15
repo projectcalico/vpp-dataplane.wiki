@@ -73,4 +73,7 @@ for _ in range(N_PKT):
     print("%s:%d -> %s:%d len %d cs %d" % (src_addr, src_port, dst_addr, dst_port, data_len, cksum))
 ````
 
+## Further documentation
 
+If you want to dig more, you can read [the CLI reference](https://fd.io/docs/vpp/master/reference/cmdreference/index.html)
+and [how to do packet tracing](https://fd.io/docs/vpp/master/usecases/contiv/vpp_packet_tracing_k8s)
