@@ -1,3 +1,8 @@
+### Calico-VPP v0.11.0
+* Policies support
+* Containerd compatibility
+* Pod interface MTU configuration support
+
 ### Calico-VPP v0.10.0
 * MTU configuration
 * Wireguard support (inter-operable with calico linux/eBPF nodes)
