@@ -1,13 +1,13 @@
 If your traffic happens to be dropped between two of your pods, you can use VPP's trace to find out what is happening to it.
 
-## Adding a trace / capturing traffic
+## Prerequisites
 
 First you need to connect to the VPPctl 
 * [Install calivppctl](https://github.com/projectcalico/vpp-dataplane/wiki/Debugging)
 * Run `calivppctl vppctl NODENAME`
 * That will give you a shell inside VPP
 
-### Internal network
+### Internal network layout
 
 For starters, here is a small schematic of how the network looks like :
 ![k8-calico-vpp](https://user-images.githubusercontent.com/3398628/102380327-14ce3700-3fc8-11eb-93c5-1effb8e3726d.png)
@@ -64,6 +64,18 @@ Interface: tun3 (ifindex 5)
 ````
 `tun0` being the interface linking to the host `vpptap0` (use `sh ip punt redirect`)
 
+# Capturing traffic inside your cluster
+
+Let's take the case of two pods talking to each other in your cluster (see the schema above).
+You might want to inspect the traffic at 3 different locations :
+* as it exists the pod (in linux inside the first pod)
+* as it goes through VPP
+* as it is received in the second pod (in linux again)
+
+We cover the three cases, first inside VPP (depending on where your traffic is coming from : a pod or outside your host)
+then inside your pods (usually with tcpdump)
+
+## Traffic capture inside VPP
 
 ### Traffic from a pod
 
@@ -165,6 +177,24 @@ calivppctl vppctl NODENAME show trace max 500 > somefile
 cat somefile | grep '1.2.3.4 -> 5.6.7.8' -A40 -B40
 ````
 
+### With wireshark
+
+Alternatively to the trace, you can do a capture and analyze it inside wireshark. You can do this with
+````bash
+vpp# pcap dispatch trace on max 1000 file vppcapture buffer-trace dpdk-input 1000
+vpp# pcap dispatch trace off
+# this will generate a file named /tmp/vppcapture
+````
+Then on your host
+````bash
+calivppctl sh vpp NODENAME
+root@server:~# mv /tmp/vppcapture /run/vpp/
+root@server:~# exit
+# The file should now be at /run/vpp/vppcapture on your host 'NODENAME'
+````
+
+You can then `scp vppcapture` to your machine and open it with wireshark
+[More info about this here](https://haryachyy.wordpress.com/2019/09/29/learning-vpp-trace-with-wireshark/)
 
 ## Traffic received in the pods
 
