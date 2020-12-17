@@ -125,7 +125,8 @@ Packet 1
 # We need to do some NATing as it's kubernetes 
   found: session:[20.0.0.1;6443 -> 11.0.166.133;34112, TCP] => 11.96.0.1;443 -> 11.0.166.133;34112 lb:-1 age:4190
 00:09:46:518879: ip4-rewrite
-# We rewrite mac addresses
+# We rewrite the ip packet 
+# mac addresses only when coming / going to a PHY, as tun interfaces are L3-only
   tx_sw_if_index 6 dpo-idx 7 : ipv4 via 0.0.0.0 tun4: mtu:9000 next:8 flow hash: 0x00000000
   00000000: 450002b056fd40003f0625650b6000010b00a68501bb8540a1f93599818eb1c1
   00000020: 801801f620c700000101080a3f906c98fbaaba031703030277413d39
