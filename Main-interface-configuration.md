@@ -153,6 +153,7 @@ DPDK can also run without hugepages with the a configuration similar to the prev
 You also need to tell `dpdk` to no try allocating hugepages on its own
 * `dpdk { no-hugetlb iova-mode va }` does this for the dpdk plugin
 * `buffers { no-hugetlb }` does this for the buffers backing VPP's packets
+* ⚠️ This won't run with unsafe_iommu on. You need to `echo N | sudo tee /sys/module/vfio/parameters/enable_unsafe_noiommu_mode`
 
 ````yaml
 vpp_config_template: |-
