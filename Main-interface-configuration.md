@@ -112,6 +112,8 @@ You can also use `kubectl kustomize ./yaml/overlays/af-packet | kubectl apply -f
 
 ## Using DPDK
 
+### With available hugepages
+
 * Ensure you have hugepages available on your system (`sysctl -w vm.nr_hugepages=1024`)
 * Pass `CALICOVPP_NATIVE_DRIVER = none` to the `vpp` container
 * The vpp config in the `calico-config` ConfigMap should look like the following, with `__PCI_DEVICE_ID__` automatically populated with that of `CALICOVPP_INTERFACE` at startup.
@@ -141,6 +143,45 @@ vpp_config_template: |-
     }
 ````
 
+### Without hugepages
+
+DPDK can also run without hugepages with the a configuration similar to the previous one
+* Pass `CALICOVPP_NATIVE_DRIVER = none` to the `vpp` container
+* The vpp config in the `calico-config` ConfigMap should look like the following, with `__PCI_DEVICE_ID__` automatically populated with that of `CALICOVPP_INTERFACE` at startup.
+* `CALICOVPP_RX_QUEUES` and `CALICOVPP_RING_SIZE` have no more effect. They are controlled by their counterparts in the `dpdk {}` stanza namely `num-rx-queues` and `num-rx-desc`
+
+You also need to tell `dpdk` to no try allocating hugepages on its own
+* `dpdk { no-hugetlb iova-mode va }` does this for the dpdk plugin
+* `buffers { no-hugetlb }` does this for the buffers backing VPP's packets
+
+````
+vpp_config_template: |-
+    unix {
+      nodaemon
+      full-coredump
+      cli-listen /var/run/vpp/cli.sock
+    }
+    api-trace { on }
+    cpu {
+        main-core 1
+        workers 0
+    }
+    socksvr {
+        socket-name /var/run/vpp/vpp-api.sock
+    }
+    dpdk {
+      dev __PCI_DEVICE_ID__ { num-rx-queues 1  num-tx-queues 1 }
+      iova-mode va
+      no-hugetlb
+    }
+    buffers {
+      no-hugetlb
+    }
+    plugins {
+        plugin default { enable }
+        plugin calico_plugin.so { enable }
+    }
+````
 
 ## Using native drivers with vpp's CLI
 
