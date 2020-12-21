@@ -154,7 +154,7 @@ You also need to tell `dpdk` to no try allocating hugepages on its own
 * `dpdk { no-hugetlb iova-mode va }` does this for the dpdk plugin
 * `buffers { no-hugetlb }` does this for the buffers backing VPP's packets
 
-````
+````yaml
 vpp_config_template: |-
     unix {
       nodaemon
