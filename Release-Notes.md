@@ -1,7 +1,12 @@
+### Calico-VPP v0.11.1
+* Update to calico v3.17.1
+* Fix bug on link-local address configuration on vpptap0
+* Fix vpp-manager crash on config generation failure
+* Improve / cleanup YAML deployment manifest
+
 ### Calico-VPP v0.11.0
 * Policies support
 * Containerd compatibility
-* Pod interface MTU configuration support
 
 ### Calico-VPP v0.10.0
 * MTU configuration
