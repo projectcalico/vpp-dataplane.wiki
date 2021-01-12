@@ -19,10 +19,10 @@ Then start by getting the Calico-VPP YAML file:
 ```bash
 # If you have hugepages available on your machines
 wget https://raw.githubusercontent.com/projectcalico/vpp-dataplane/release/\
-v0.11.1-calicov3.15.1/yaml/generated/calico-vpp.yaml
+v0.11.1-calicov3.17.1/yaml/generated/calico-vpp.yaml
 # If not
 wget https://raw.githubusercontent.com/projectcalico/vpp-dataplane/release/\
-v0.11.1-calicov3.15.1/yaml/generated/calico-vpp-nohuge.yaml
+v0.11.1-calicov3.17.1/yaml/generated/calico-vpp-nohuge.yaml
 ```
 
 Two things need to be configured in the ConfigMap that is defined at the bottom of this file:
