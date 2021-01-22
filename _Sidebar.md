@@ -17,3 +17,5 @@ Configuration
 
 Reference
 * [Implementation details](https://github.com/projectcalico/vpp-dataplane/wiki/Implementation-details)
+
+[Resources](https://github.com/projectcalico/vpp-dataplane/wiki/Resources)
