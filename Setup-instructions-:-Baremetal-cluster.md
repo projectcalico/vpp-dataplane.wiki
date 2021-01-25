@@ -7,10 +7,13 @@ If you already have a clean Kubernetes cluster available for testing, ensure the
 
 This can be done with:
 ````bash
-sysctl -w vm.nr_hugepages=128
 modprobe vfio-pci
 swapoff -a
+sysctl -w vm.nr_hugepages=128
+# restart kubelet to take the changes into account, you may need to use a different commend depending on how kubelet was installed
+systemctl restart kubelet
 ````
+
 You might also run with less requirements depending on your [primary interface configuration](https://github.com/projectcalico/vpp-dataplane/wiki/Main-interface-configuration)
 
 ## Configuration
