@@ -103,6 +103,10 @@ spec:
 
 With kustomize use `kubectl kustomize ./yaml/overlays/af-xdp | kubectl apply -f -`
 
+#### Side nodes
+
+* AF_XDP won't start if you specify `buffers { buffers-per-numa }` to be too big (65536 should work)
+
 ## Using AF_PACKET
 
 * Pass `CALICOVPP_NATIVE_DRIVER = af_packet` to the `vpp` container
