@@ -1,3 +1,12 @@
+### Calico-VPP v0.12.0
+* Full calico policies support
+* Support LoadBalancer / ExternalIP services
+* Support externalTrafficPolicy=local for services
+* Support MTU autodetection
+* VPP: reduce CPU consumption
+* Add IPv6 tests
+* Fixes for AVF, af_packet and af_xdp drivers
+
 ### Calico-VPP v0.11.1
 * Update to calico v3.17.1
 * Fix bug on link-local address configuration on vpptap0
