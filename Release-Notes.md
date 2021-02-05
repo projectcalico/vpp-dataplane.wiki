@@ -6,6 +6,7 @@
 * VPP: reduce CPU consumption
 * Add IPv6 tests
 * Fixes for AVF, af_packet and af_xdp drivers
+* Support custom VXLan port
 
 ### Calico-VPP v0.11.1
 * Update to calico v3.17.1
