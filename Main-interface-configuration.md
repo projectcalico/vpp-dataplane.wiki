@@ -49,7 +49,7 @@ vpp_config_template: |-
 
 You can use this driver if your physical interface is virtio [`cd /sys/bus/pci/devices/<PCI_ID>/driver/ ; pwd` gives `... virtio-net`]
 
-* Ensure you have hugepages available on your system (`sysctl -w vm.nr_hugepages=1024`)
+* Ensure you have hugepages available on your system (`sysctl -w vm.nr_hugepages=256`)
 * Ensure `vfio-pci` is loaded (`sudo modprobe vfio-pci`)
 
 * Pass `CALICOVPP_NATIVE_DRIVER = virtio` to the `vpp` container.
