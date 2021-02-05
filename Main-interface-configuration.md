@@ -118,7 +118,7 @@ You can also use `kubectl kustomize ./yaml/overlays/af-packet | kubectl apply -f
 
 ### With available hugepages
 
-* Ensure you have hugepages available on your system (`sysctl -w vm.nr_hugepages=1024`)
+* Ensure you have hugepages available on your system (`sysctl -w vm.nr_hugepages=256`)
 * Pass `CALICOVPP_NATIVE_DRIVER = none` to the `vpp` container
 * The vpp config in the `calico-config` ConfigMap should look like the following, with `__PCI_DEVICE_ID__` automatically populated with that of `CALICOVPP_INTERFACE` at startup.
 * `CALICOVPP_RX_QUEUES` and `CALICOVPP_RING_SIZE` have no more effect. They are controlled by their counterparts in the `dpdk {}` stanza namely `num-rx-queues` and `num-rx-desc`
