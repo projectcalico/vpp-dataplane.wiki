@@ -18,7 +18,7 @@ kubectl -n kube-system delete daemonset aws-node
 You can then apply the yaml for Calico-VPP
 
 ````
-git clone --branch release/v0.11.1-calicov3.17.1 git@github.com:projectcalico/vpp-dataplane.git
+git clone --branch release/v0.12.0-calicov3.17.1 git@github.com:projectcalico/vpp-dataplane.git
 cd vpp-dataplane
 kubectl kustomize yaml/overlays/eks/ | kubectl -n kube-system apply -f -
 ````
