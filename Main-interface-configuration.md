@@ -2,8 +2,8 @@ You can choose different ways to consume the node's main interface, for the sake
 
 * `virtio` the interface is consumed with a native VPP driver. Performance is good and setup simple, but only virtio interfaces are supported.
 * `avf` we create a virtual function and consume it with a native VPP driver. Performance is good and setup simple, but only intel AVF interfaces are supported.
-* `AF_PACKET` the interface stays in linux which passes packets to VPP. Performance is low, but it works out of the box with any interface
-* `AF_XDP` packets are passed via eBPF. This requires a `>=5.4` kernel, but works out of the box with good performance
+* `af_packet` the interface stays in linux which passes packets to VPP. Performance is low, but it works out of the box with any interface
+* `af_xdp` packets are passed via eBPF. This requires a `>=5.4` kernel, but works out of the box with good performance
 * `dpdk` the interface is removed from linux and consumed with the dpdk library. Performance and support are good, but setup can be hard
 * `native drivers` bring better performance than `dpdk` but are quite complex to setup
 
