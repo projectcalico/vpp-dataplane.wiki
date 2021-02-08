@@ -68,6 +68,6 @@ Here is the resulting logical network topology:
 ## Known limitations
 
 The current alpha release has a number of limitations:
-- Calico policies are not yet implemented
+- Host Endpoint policies are not yet implemented
 - Dual stack is supported, but without cross family translations (a.k.a NAT46 or NAT64)
 
