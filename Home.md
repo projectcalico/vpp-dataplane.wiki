@@ -65,6 +65,8 @@ Here is the resulting logical network topology:
 
 ![Network architecture](https://user-images.githubusercontent.com/4441775/94295769-0987e400-ff62-11ea-9f34-26674b72ec49.png)
 
+The VPP-host link configuration is a bit specific [you can find more details on the dedicated page](https://github.com/projectcalico/vpp-dataplane/wiki/VPP-Host-routing)
+
 ## Known limitations
 
 The current alpha release has a number of limitations:
