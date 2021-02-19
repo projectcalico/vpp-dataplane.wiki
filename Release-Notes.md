@@ -1,6 +1,6 @@
 ### Calico-VPP v0.12.1
 * Add interrupt mode support for the DPDK driver
-* Fixes for IPsec encapsulation
+* Fixes for IPsec encryption
 * Checksum offload fix for virtio interfaces
 * Graceful recovery if the number of queues cannot be configured with af_xdp
 
