@@ -1,3 +1,7 @@
+### Calico-VPP v0.13.0
+* Maglev support
+* Checksum offload fixes
+
 ### Calico-VPP v0.12.1
 * Add interrupt mode support for the DPDK driver
 * Fixes for IPsec encryption
