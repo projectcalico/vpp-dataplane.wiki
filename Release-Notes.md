@@ -1,5 +1,5 @@
 ### Calico-VPP v0.13.0
-* Maglev support
+* Support for maglev load-balancing for services
 * Checksum offload fixes
 
 ### Calico-VPP v0.12.1
