@@ -35,3 +35,37 @@ kubectl kustomize yaml/overlays/eks-dpdk/ | kubectl -n kube-system apply -f -
 
 * [More info on how to configure the way vpp consumes its primary interface](https://github.com/projectcalico/vpp-dataplane/wiki/Main-interface-configuration)
 * Node to node transport can be [made to use IPsec](https://github.com/projectcalico/vpp-dataplane/wiki/Enabling-IPsec)
+
+
+# Usecase specific instructions & support
+
+## The following deployment options have been tested on AWS :
+### Running with a EKS cluster, with DPDK
+````bash
+export CLUSTER_NAME=test-dpdk
+eksctl create cluster --name=$CLUSTER_NAME --version=1.17 --without-nodegroup --auto-kubeconfig
+kubectl --kubeconfig delete daemonset -n kube-system aws-node
+kubectl kustomize ./yaml/overlays/eks-dpdk | kubectl --kubeconfig apply -f -
+eksctl create nodegroup --cluster $CLUSTER_NAME --nodes 2 --ssh-access --ssh-public-key=<MYKEY>
+````
+✅ kube-system pods
+✅ user pods
+✅ iperf node-node
+✅ nslookup
+✅ curl http://
+⚠️ issues with stability / remove / reinstall
+
+### Running with a EKS cluster, with AF_PACKET
+````bash
+export CLUSTER_NAME=test-dpdk
+eksctl create cluster --name=$CLUSTER_NAME --version=1.17 --without-nodegroup --auto-kubeconfig
+kubectl --kubeconfig delete daemonset -n kube-system aws-node
+kubectl kustomize ./yaml/overlays/eks | kubectl --kubeconfig apply -f -
+eksctl create nodegroup --cluster $CLUSTER_NAME --nodes 2 --ssh-access --ssh-public-key=<MYKEY>
+````
+❓ kube-system pods
+❓ user pods
+❓ iperf node-node
+❓ nslookup
+❓ curl http://
+❓ stability / remove / reinstall
