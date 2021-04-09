@@ -48,13 +48,15 @@ kubectl --kubeconfig delete daemonset -n kube-system aws-node
 kubectl kustomize ./yaml/overlays/eks-dpdk | kubectl --kubeconfig apply -f -
 eksctl create nodegroup --cluster $CLUSTER_NAME --nodes 2 --ssh-access --ssh-public-key=<MYKEY>
 ````
+Tested / Supported with `docker.io/calicovpp/{calico,vpp}:latest`
+````
 ✅ kube-system pods
 ✅ user pods
 ✅ iperf node-node
 ✅ nslookup
 ✅ curl http://
 ⚠️ issues with stability / remove / reinstall
-
+````
 ### Running with a EKS cluster, with AF_PACKET
 ````bash
 export CLUSTER_NAME=test-dpdk
@@ -63,9 +65,12 @@ kubectl --kubeconfig delete daemonset -n kube-system aws-node
 kubectl kustomize ./yaml/overlays/eks | kubectl --kubeconfig apply -f -
 eksctl create nodegroup --cluster $CLUSTER_NAME --nodes 2 --ssh-access --ssh-public-key=<MYKEY>
 ````
+Tested / Supported with `docker.io/calicovpp/{calico,vpp}:latest`
+````
 ❓ kube-system pods
 ❓ user pods
 ❓ iperf node-node
 ❓ nslookup
 ❓ curl http://
 ❓ stability / remove / reinstall
+````
