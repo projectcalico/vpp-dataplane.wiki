@@ -55,7 +55,8 @@ Tested / Supported with `docker.io/calicovpp/{calico,vpp}:latest`
 ✅ iperf node-node
 ✅ nslookup
 ✅ curl http://
-⚠️ issues with stability / remove / reinstall
+✅ remove / reinstal
+⚠️ Still some stability issues (spurious disconnects) 
 ````
 ### Running with a EKS cluster, with AF_PACKET
 ````bash
