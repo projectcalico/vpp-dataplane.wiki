@@ -37,9 +37,9 @@ kubectl kustomize yaml/overlays/eks-dpdk/ | kubectl -n kube-system apply -f -
 * Node to node transport can be [made to use IPsec](https://github.com/projectcalico/vpp-dataplane/wiki/Enabling-IPsec)
 
 
-# Usecase specific instructions & support
+## Usecase specific instructions & support
 
-## The following deployment options have been tested on AWS :
+The following deployment options have been tested on AWS :
 ### Running with a EKS cluster, with DPDK
 ````bash
 export CLUSTER_NAME=test-dpdk
