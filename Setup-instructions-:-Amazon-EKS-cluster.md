@@ -68,10 +68,10 @@ eksctl create nodegroup --cluster $CLUSTER_NAME --nodes 2 --ssh-access --ssh-pub
 ````
 Tested / Supported with `docker.io/calicovpp/{calico,vpp}:latest`
 ````
-❓ kube-system pods
-❓ user pods
-❓ iperf node-node
-❓ nslookup
-❓ curl http://
+✅ kube-system pods
+✅ user pods
+✅ iperf node-node
+✅ nslookup
+✅ curl http://
 ❓ stability / remove / reinstall
 ````
