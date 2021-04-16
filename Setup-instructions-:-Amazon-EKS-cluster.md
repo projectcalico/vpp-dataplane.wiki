@@ -46,8 +46,8 @@ export CLUSTER_NAME=test-dpdk
 eksctl create cluster --name=$CLUSTER_NAME --version=1.17 --without-nodegroup
 set -x KUBECONFIG ~/.kube/eksctl/clusters/$CLUSTER_NAME
 kubectl delete daemonset -n kube-system aws-node
-kubectl apply -f \
-  https://raw.githubusercontent.com/projectcalico/vpp-dataplane/master/yaml/generated/calico-vpp-eks.yaml
+kubectl apply -f https://raw.githubusercontent.com/projectcalico/vpp-dataplane/master/\
+  yaml/generated/calico-vpp-eks.yaml
 eksctl create nodegroup --cluster $CLUSTER_NAME --nodes 2 --ssh-access --ssh-public-key=<MYKEY>
 ````
 ### Running with a EKS cluster, with AF_PACKET
@@ -56,7 +56,7 @@ export CLUSTER_NAME=test-dpdk
 eksctl create cluster --name=$CLUSTER_NAME --version=1.17 --without-nodegroup
 set -x KUBECONFIG ~/.kube/eksctl/clusters/$CLUSTER_NAME
 kubectl delete daemonset -n kube-system aws-node
-kubectl apply -f \
-  https://raw.githubusercontent.com/projectcalico/vpp-dataplane/master/yaml/generated/calico-vpp-eks-dpdk.yaml
+kubectl apply -f https://raw.githubusercontent.com/projectcalico/vpp-dataplane/master/\
+  yaml/generated/calico-vpp-eks-dpdk.yaml
 eksctl create nodegroup --cluster $CLUSTER_NAME --nodes 2 --ssh-access --ssh-public-key=<MYKEY>
 ````
