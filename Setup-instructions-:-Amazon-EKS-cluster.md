@@ -42,7 +42,7 @@ kubectl kustomize yaml/overlays/eks-dpdk/ | kubectl -n kube-system apply -f -
 The following deployment options have been tested on AWS :
 ### Running with a EKS cluster, with DPDK
 ````bash
-export CLUSTER_NAME=test-dpdk
+export CLUSTER_NAME=test-eks
 eksctl create cluster --name=$CLUSTER_NAME --version=1.17 --without-nodegroup
 set -x KUBECONFIG ~/.kube/eksctl/clusters/$CLUSTER_NAME
 kubectl delete daemonset -n kube-system aws-node
@@ -52,7 +52,7 @@ eksctl create nodegroup --cluster $CLUSTER_NAME --nodes 2 --ssh-access --ssh-pub
 ````
 ### Running with a EKS cluster, with AF_PACKET
 ````bash
-export CLUSTER_NAME=test-dpdk
+export CLUSTER_NAME=test-eks-dpdk
 eksctl create cluster --name=$CLUSTER_NAME --version=1.17 --without-nodegroup
 set -x KUBECONFIG ~/.kube/eksctl/clusters/$CLUSTER_NAME
 kubectl delete daemonset -n kube-system aws-node
