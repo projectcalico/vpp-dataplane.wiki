@@ -56,7 +56,7 @@ eksctl create nodegroup --cluster $CLUSTER_NAME --nodes 2 --ssh-access --ssh-pub
 A few points regarding performance tuning :
 * The first limiting factor might be the instance network capacity if you're starting with the default in `eksctl`
 * Using the DPDK driver should provide good performance, but it doesn't yet support interrupt mode. [A patch](https://github.com/amzn/amzn-drivers/issues/168) is open that should add this capability
-* Alternatively `AF_XDP` could be used if the kernel version is recent enough. `>= 5.4` and the ena driver includes [this patch](https://github.com/amzn/amzn-drivers/commit/d6abd61df5ee1630b0e56a6847c3e9dd811e79a3) (a.k.a version is `>= 2.3.0`)  
+* Alternatively `AF_XDP` could be used if the kernel version is recent enough. `>= 5.4` and the ena driver includes [this patch](https://github.com/amzn/amzn-drivers/commit/d6abd61df5ee1630b0e56a6847c3e9dd811e79a3) (a.k.a `$(modinfo -F version ena) >= 2.3.0`)  
 
 ## Further configuration
 
