@@ -1,3 +1,22 @@
+### Calico-VPP v0.15.0
+* Upgrade Calico to 3.19.1
+* Support named ports in services
+* Add RDMA and vmxnet3 drivers
+* Use a launch template instead of a configuration container on EKS
+* Add DPDK interrupt mode support for ENA on EKS
+* Fix state reconciliation with VXLAN encapsulation
+* Fixes for chained buffers with IPsec (IPsec now supports MTU > buffer size)
+
+Known issue: chained buffers are not supported with RDMA interfaces. Ensure the MTU is smaller that the VPP buffer size (2048 bytes by default) when using RDMA interfaces (Mellanox CX series).
+
+### Calico-VPP v0.14.0
+* Tech-preview release for Calico 3.19.0
+* Changed deployment model to a daemonset separate from calico-node
+* Changed uplink connectivity to L2 and to reuse the original interface name for better compatibility with pre-existing network configuration systems.
+* Add async crypto support for IPsec
+* Upgrade gobgp to v2.25.0
+* Improved MTU handling
+
 ### Calico-VPP v0.13.0
 * Support for maglev load-balancing for services
 * Checksum offloads fix
