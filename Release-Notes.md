@@ -7,7 +7,9 @@
 * Fix state reconciliation with VXLAN encapsulation
 * Fixes for chained buffers with IPsec (IPsec now supports MTU > buffer size)
 
-Known issue: chained buffers are not supported with RDMA interfaces. Ensure the MTU is smaller that the VPP buffer size (2048 bytes by default) when using RDMA interfaces (Mellanox CX series).
+Known issues
+* chained buffers are not supported with RDMA interfaces. Ensure the MTU is smaller that the VPP buffer size (2048 bytes by default) when using RDMA interfaces (Mellanox CX series).
+* IPsec is not supported with DPDK in interrupt mode on EKS
 
 ### Calico-VPP v0.14.0
 * Tech-preview release for Calico 3.19.0
