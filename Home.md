@@ -31,6 +31,10 @@ Interested in trying out Calico-VPP?
 
 For more technical details about the Calico-VPP integration, see this [dedicated page](https://docs.projectcalico.org/reference/vpp/technical-details).
 
+## Resources
+
+Additional resources about this project are listed on [this page](https://github.com/projectcalico/vpp-dataplane/wiki/Resources).
+
 ## Known limitations
 
 The current alpha release has a number of limitations:
