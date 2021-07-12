@@ -4,7 +4,7 @@ Welcome to the Calico VPP dataplane wiki! This wiki documents the integration of
 
 Note: Since the VPP dataplane for Calico moved to tech preview status, the user documentation is included in the [Calico docs](https://docs.projectcalico.org/getting-started/kubernetes/vpp/getting-started).
 
-This wiki mostly contains VPP-specific release notes, developer documentation and documentation for features that are not yet considered stable.
+This wiki mostly contains VPP-specific [release notes](https://github.com/projectcalico/vpp-dataplane/wiki/Release-Notes), developer documentation and documentation for features that are not yet considered stable.
 
 ***
 
