@@ -4,7 +4,7 @@
 
 [Resources](https://github.com/projectcalico/vpp-dataplane/wiki/Resources)
 
-Calico doc links:
+Calico doc links
 * [Getting started](https://docs.projectcalico.org/getting-started/kubernetes/vpp/getting-started)
 * [Enabling IPsec](https://docs.projectcalico.org/getting-started/kubernetes/vpp/ipsec)
 * [Troubleshooting](https://docs.projectcalico.org/maintenance/troubleshoot/vpp)
