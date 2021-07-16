@@ -17,7 +17,7 @@ export VAGRANT_VM_PROXY=http://proxy.corp:80
 
 Start by cloning this repository to get all the necessary scripts:
 ```
-git clone --branch release/v0.13.0-calicov3.17.1 git@github.com:projectcalico/vpp-dataplane.git
+git clone --branch release/v0.15.0-calicov3.19.1 git@github.com:projectcalico/vpp-dataplane.git
 ```
 
 Then run the following commands to setup the test cluster:
