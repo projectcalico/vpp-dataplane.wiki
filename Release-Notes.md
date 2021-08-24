@@ -1,3 +1,11 @@
+### Calico-VPP v0.16.0
+* Upgrade Calico to v3.20.0
+* Add kind support
+* Support service-based policy rules
+* Fix MTU configuration in VPP
+* Fix chained buffers handling with RDMA interfaces
+* Fix IPsec support in interrupt mode in AWS
+
 ### Calico-VPP v0.15.0
 * Upgrade Calico to 3.19.1
 * Support named ports in services
