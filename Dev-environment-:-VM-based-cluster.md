@@ -39,7 +39,7 @@ make test-install-calicovpp
 To install development images (that allow to recompile and restart calico/vpp without recreating images), run:
 ```
 # Build VPP in debug mode
-make -C vpp-manager/vpp_build instal-dep build
+make -C vpp-manager/vpp_build install-dep build
 make dev
 make load-images
 make test-install-calicovpp-dev
