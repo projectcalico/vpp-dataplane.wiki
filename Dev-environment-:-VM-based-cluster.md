@@ -17,7 +17,7 @@ export VAGRANT_VM_PROXY=http://proxy.corp:80
 
 Start by cloning this repository to get all the necessary scripts:
 ```
-git clone --branch release/v0.15.0-calicov3.19.1 git@github.com:projectcalico/vpp-dataplane.git
+git clone git@github.com:projectcalico/vpp-dataplane.git
 ```
 
 Then run the following commands to setup the test cluster:
@@ -34,4 +34,11 @@ kubectl get nodes -o wide
 Finally, you can install Calico with the VPP dataplane using:
 ```
 make test-install-calicovpp
+```
+
+To install development images (that allow to recompile and restart calico/vpp without recreating images), run:
+```
+make dev
+make load-images
+make test-install-calicovpp-dev
 ```
