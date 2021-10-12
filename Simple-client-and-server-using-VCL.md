@@ -1,4 +1,4 @@
-A simple VCL client which sends some data to the server and the server simply echoes is back. The purpose is to illustrate the most basic call flow within VCL. Not to be used (nor useful) for any serious applications. For more details, refer to the [1] and [2].
+A simple VCL client which sends some data to the server and the server simply echoes is back. The purpose is to illustrate the most basic call flow within VCL. Not to be used (nor useful) for any serious applications. For more details, refer to the **Further Reading** section at the end.
 
 
 # server.c
