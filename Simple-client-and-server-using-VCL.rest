@@ -2,14 +2,6 @@ A simple VCL client which sends some data to the server and the server simply ec
 
 # server.c
 
-  `printf ("Creating VCL app...\n");`
-  `/* this will show up as "simple_client" in vpp with "sh app" */`
-  `rv = vppcom_app_create ("simple_client");`
-  `if (rv < 0) {`
-    `printf ("vppcom_app_create() failed: %d", rv);`
-    `exit(1);`
-  `}`
-
 `#include <unistd.h>`
 `#include <errno.h>`
 `#include <sys/types.h>`
