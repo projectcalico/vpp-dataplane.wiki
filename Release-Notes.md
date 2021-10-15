@@ -1,3 +1,14 @@
+### Calico-VPP v0.17.0
+* Upgrade Calico to v3.20.2
+* Add memif interface support for the pods
+* Add support for exposing the VPP transport stack (host stack) in the pods
+* Add prometheus exporter for pod network stats
+* Add support for multiple interfaces in VPP
+* Fix wireguard connectivity with node churn
+* Enable compatibility with NSM
+* Bind BGP listener to node address only (fixes a crash on nodes with IPv6 disabled)
+* Fix packet drops with the af_packet driver and GRO
+
 ### Calico-VPP v0.16.0
 * Upgrade Calico to v3.20.0
 * Add kind support
