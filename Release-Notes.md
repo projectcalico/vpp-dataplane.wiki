@@ -1,3 +1,13 @@
+### Calico-VPP v0.18.0
+
+* Add tests: kind environment, simple VCL container, testpmd serviceIP
+* Use per tap VRF for host traffic
+* Support BGPPeering features
+* Add hostPort/hostIP support in pods
+* Add support for host policies
+* Watch available buffers for interfaces
+* Partial support for multi tx infra
+
 ### Calico-VPP v0.17.0
 * Upgrade Calico to v3.20.2
 * Add memif interface support for the pods
