@@ -1,3 +1,9 @@
+### Calico-VPP v0.18.1
+
+* Fix issues when deploying on Kind
+* Handle updates in the BGPConfiguration
+* VPP bugfixes
+
 ### Calico-VPP v0.18.0
 
 * Add tests: kind environment, simple VCL container, testpmd serviceIP
