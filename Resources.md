@@ -4,6 +4,16 @@
 - Slides: https://kccncna2021.sched.com/event/lV4o/calicovpp-using-calicos-pluggable-dataplanes-for-fun-and-fast-networking-aloys-augustin-cisco-chris-tomkins-tigera
 - Recording: https://www.youtube.com/watch?v=9zBu4Zcf__c
 
+### Kubernetes on Edge 2021 talk - Oct 12th 2021
+
+- Slides: https://static.sched.com/hosted_files/onesummit2021/ff/Low_trust_edge_k8s_Calico_VPP_ONE_summit.pdf
+- Recording: https://www.youtube.com/watch?v=oTuiWPb5P0g
+
+### Linux Foundation Webinar - July 22nd 2021
+
+- Slides: https://drive.google.com/file/d/1pZh2BJlc5ZZYR6lnfH1KHQWKU4FgLti6/view?usp=sharing
+- Recording: https://www.youtube.com/watch?v=G67K28f5htg
+
 ### FOSDEM 2021 talk - Feb 7th 2021
 - Link: https://fosdem.org/2021/schedule/event/sdn_calicovpp/
 
