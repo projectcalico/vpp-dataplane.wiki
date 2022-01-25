@@ -1,5 +1,9 @@
 # Events
 
+### FOSDEM 2022 talk - Feb 6th 2022
+
+- Link: https://fosdem.org/2022/schedule/event/kubernetes_networking_is_there_a_cheetah/
+
 ### Kubecon NA 2021 talk - Oct 15th 2021
 - Slides: https://kccncna2021.sched.com/event/lV4o/calicovpp-using-calicos-pluggable-dataplanes-for-fun-and-fast-networking-aloys-augustin-cisco-chris-tomkins-tigera
 - Recording: https://www.youtube.com/watch?v=9zBu4Zcf__c
