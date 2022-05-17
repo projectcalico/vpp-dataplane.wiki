@@ -2,24 +2,24 @@
 
 Calico/VPP has reached beta status !
 
-* The versionning scheme changes to match Calico's release number to make it clearer. The assumption being that Calico/VPP version ``vA.B.X`` works with Calico version ``vA.B.Y`` in the event there are independant bugfix releases.
+* The versioning scheme changes to match Calico's release number to make it clearer. The assumption being that Calico/VPP version ``vA.B.X`` works with Calico version ``vA.B.Y`` in the event there are independent bugfix releases.
 * Many bugfixes went in for this release :
-  - Checking for ip-address conflict before creating pods
+  - Checking for IP address conflict before creating pods
   - Refactoring the etcd watcher logic to better handle expirations, and network failures.
-  - For ipsec, cancel pending negociation if we are switching the encapsulation type away from ipsec.
+  - For ipsec, cancel pending negotiation if we are switching the encapsulation type away from ipsec.
   - Fix disabling Wireguard on a per-node basis
   - Fix a NAT session creation race condition.
   - Fix af-packet interface locking due to a missing kick
   - Fix buffer accounting for pods
   - Reduce ipset resolution complexity
   - Expose interface tag for dpdk interfaces, to mark them as an uplink interface for the calico-vpp-agent (e.g. ``dpdk { dev 0000:d8:0a.0 { tag main-enp216s0f1 }``)
-* Only keep the last two coredump files, as they can be quite huge in size (~1 GB)
-* Try to print the last coredump stacktrace when starting up, when gdb is installed. We will release images with gdb installed while in beta status, as it is relatively low footprint (~40MB additional space) and eases debugging.
+* Only keep the last two core dump files, as they can be quite huge in size (~1 GB)
+* Try to print the last core dump stack trace when starting up, when gdb is installed. We will release images with gdb installed while in beta status, as it is relatively low footprint (~40MB additional space) and eases debugging.
 * Improved the log output.
 * Change the VRF tag to a hash (netns, ipversion) followed by the ip version, and the netns basename truncated to 63 chars
 * Restart the agent on VPP's fault to simplify the state reconciliation process and avoid handling reprogramming failures.
 * Move the main uplink interface
-   - to a mounted & persistant netns if it is virtual (veth, tap), as the netns deletion would also trigger the interface deletion.
+   - to a mounted & persistent netns if it is virtual (veth, tap), as the netns deletion would also trigger the interface deletion.
    - to the vpp process netns if it is physical, to rely on the kernel for auto restore on VPP fault
 * Added better support for multiple TX queues per worker
 
