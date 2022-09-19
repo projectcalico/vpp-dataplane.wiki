@@ -1,3 +1,16 @@
+### Calico-VPP v3.24.0
+
+* New features:
+- Multinet support (including attaching multiple networks to pods via tun/tap or memif, services support, preparation for policies integration).
+- Add strict RPF check for traffic originated from pods, with possibility to add exceptions with `allowSpoofing` annotation.
+- Uplink route and MTU monitoring move from vpp-manager to the agent. As a consequence, multi-uplink now supports differentiated MTUs.
+
+* Bug fixes
+- Integrate VPP fix for interrupt mode support with ENA/dpdk.
+- Align with Wireguard v6 support added in Calico v3.24, and fix dual stack support for Wireguard.
+
+* Focus on code quality, add integration tests, address linting issues.
+
 ### Calico-VPP v3.23.0
 
 Calico/VPP has reached beta status !
