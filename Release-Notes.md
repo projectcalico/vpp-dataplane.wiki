@@ -1,4 +1,5 @@
 ### Calico-VPP v3.24.0
+> 19 Sep 2022
 
 * New features:
   - Multinet support (including attaching multiple networks to pods via tun/tap or memif, services support, preparation for policies integration).
@@ -12,6 +13,7 @@
 * Focus on code quality, add integration tests, address linting issues.
 
 ### Calico-VPP v3.23.0
+> 11 May 2022
 
 Calico/VPP has reached beta status !
 
@@ -37,12 +39,14 @@ Calico/VPP has reached beta status !
 * Added better support for multiple TX queues per worker
 
 ### Calico-VPP v0.18.1
+> 7 Jan 2022
 
 * Fix issues when deploying on Kind
 * Handle updates in the BGPConfiguration
 * VPP bugfixes
 
 ### Calico-VPP v0.18.0
+> 17 Dec 2021
 
 * Add tests: kind environment, simple VCL container, testpmd serviceIP
 * Use per tap VRF for host traffic
@@ -53,6 +57,8 @@ Calico/VPP has reached beta status !
 * Partial support for multi tx infra
 
 ### Calico-VPP v0.17.0
+> 15 Oct 2021
+
 * Upgrade Calico to v3.20.2
 * Add memif interface support for the pods
 * Add support for exposing the VPP transport stack (host stack) in the pods
@@ -64,6 +70,8 @@ Calico/VPP has reached beta status !
 * Fix packet drops with the af_packet driver and GRO
 
 ### Calico-VPP v0.16.0
+> 23 Aug 2021
+
 * Upgrade Calico to v3.20.0
 * Add kind support
 * Support service-based policy rules
@@ -72,6 +80,8 @@ Calico/VPP has reached beta status !
 * Fix IPsec support in interrupt mode in AWS
 
 ### Calico-VPP v0.15.0
+> 25 Jun 2021
+
 * Upgrade Calico to 3.19.1
 * Support named ports in services
 * Add RDMA and vmxnet3 drivers
@@ -85,6 +95,8 @@ Known issues
 * IPsec is not supported with DPDK in interrupt mode on EKS
 
 ### Calico-VPP v0.14.0
+> 29 Apr 2021
+
 * Tech-preview release for Calico 3.19.0
 * Changed deployment model to a daemonset separate from calico-node
 * Changed uplink connectivity to L2 and to reuse the original interface name for better compatibility with pre-existing network configuration systems.
@@ -93,17 +105,23 @@ Known issues
 * Improved MTU handling
 
 ### Calico-VPP v0.13.0
+> 9 Mar 2021
+
 * Support for maglev load-balancing for services
 * Checksum offloads fix
 * Various bugfixes (ipsec, ping, interface deletion)
 
 ### Calico-VPP v0.12.1
+> 19 Feb 2021
+
 * Add interrupt mode support for the DPDK driver
 * Fixes for IPsec encryption
 * Checksum offload fix for virtio interfaces
 * Graceful recovery if the number of queues cannot be configured with af_xdp
 
 ### Calico-VPP v0.12.0
+> 4 Feb 2021
+
 * Full calico policies support
 * Support LoadBalancer / ExternalIP services
 * Support externalTrafficPolicy=local for services
@@ -114,35 +132,49 @@ Known issues
 * Support custom VXLan port
 
 ### Calico-VPP v0.11.1
+> 8 Jan 2021
+
 * Update to calico v3.17.1
 * Fix bug on link-local address configuration on vpptap0
 * Fix vpp-manager crash on config generation failure
 * Improve / cleanup YAML deployment manifest
 
 ### Calico-VPP v0.11.0
+> 16 Dec 2020
+
 * Policies support
 * Containerd compatibility
 
 ### Calico-VPP v0.10.0
+> 7 Dec 2020
+
 * MTU configuration
 * Wireguard support (inter-operable with calico linux/eBPF nodes)
 * Updated yaml templates
 
 ### Calico-VPP v0.9.0
+> 19 Nov 2020
+
 * Driver autodetection & unified integration
 * Integrated support for VPP native AVF driver
 * Calico Policies support alpha
 * Usability improvements
 
 ### Calico-VPP v0.8.2
+> 17 Nov 2020
+
 * State reconciliation : allow calico-vpp agent restart
 * Added several performance tuning parameters
 
 ### Calico-VPP v0.8.1
+> 21 Sep 2020
+
 * AF_XDP support
 * ICMP translation support (natOutgoing, serviceIP errors)
 
 ### Calico-VPP v0.8.0
+> 4 Sep 2020
+
 * VXLAN support
 * tun (L3) interfaces for containers instead of tap (L2)
 * Support for natOutgoing for services with backends outside of the cluster (required for EKS)
@@ -150,14 +182,18 @@ Known issues
 * Fix UDP packet punting to the nodes
 
 ### Calico-VPP v0.7.1
+> 20 Aug 2020
 * Fix ipsec support in v6 and dualstack
 
 ### Calico-VPP v0.7.0
+> 19 Aug 2020
 * Support for natOugoing v4 & v6
 * Support of Dualstack clusters (also with ipip or ipsec between nodes)
 * More configuration params: default routes, buffer tuning, etc..
 
 ### Calico-VPP v0.6.1
+> 28 Jul 2020
+
 * Upgrade to Calico v3.15.1
 * Support for virtio interfaces
 * Smaller and simpler test setup (it can run on a laptop!)
