@@ -12,6 +12,12 @@
 
 * Focus on code quality, add integration tests, address linting issues.
 
+#### Calico-VPP v3.24.1
+> 7 Dec 2022
+
+* GSO bug fixes
+* BGP secret support
+
 ### Calico-VPP v3.23.0
 > 11 May 2022
 
